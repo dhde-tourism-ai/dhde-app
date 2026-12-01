@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-11-30T08:44:25+00:00",
- "today": "2026-11-30",
+ "generated_at": "2026-12-01T16:18:57+00:00",
+ "today": "2026-12-02",
  "method": "Per hotel area, from its reservation feed's past nights: tight = the 90th percentile of occupancy (plus demand 35% above normal where demand_check), slack = the 10th percentile for that weekday (plus demand at or above normal).",
  "notes": [],
  "areas": {
   "fukui_station": {
    "node": "fukui_station",
    "demand_check": true,
-   "nights": 1075,
+   "nights": 1077,
    "since": "2023-12-21",
    "median_occ_pct": 63,
    "tight_occ_pct": 87,
    "slack_occ_pct": {
-    "Mon": 28,
+    "Mon": 29,
     "Tue": 33,
     "Wed": 38,
     "Thu": 39,
@@ -24,12 +24,12 @@
   "awara_onsen": {
    "node": "awara_onsen",
    "demand_check": false,
-   "nights": 1180,
+   "nights": 1182,
    "since": "2023-09-06",
    "median_occ_pct": 54,
    "tight_occ_pct": 76,
    "slack_occ_pct": {
-    "Mon": 26,
+    "Mon": 27,
     "Tue": 22,
     "Wed": 20,
     "Thu": 25,
@@ -41,7 +41,7 @@
   "echizen_coast": {
    "node": "tojinbo",
    "demand_check": true,
-   "nights": 710,
+   "nights": 712,
    "since": "2024-12-19",
    "median_occ_pct": 34,
    "tight_occ_pct": 61,
@@ -58,7 +58,7 @@
   "mikata_five_lakes": {
    "node": "rainbow_line",
    "demand_check": true,
-   "nights": 543,
+   "nights": 545,
    "since": "2025-06-05",
    "median_occ_pct": 49,
    "tight_occ_pct": 89,
