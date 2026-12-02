@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-12-01T16:18:55Z",
+ "generated_at": "2026-12-02T21:45:28Z",
  "spend_per_visitor": {
   "note": "Survey 交通費: transport spend for the trip per person, band midpoints; includes getting to Fukui.",
-  "responses": 21448,
+  "responses": 21438,
   "visitors_from_outside": {
    "train": {
-    "yen": 21900.0,
-    "n": 1144
+    "yen": 22000.0,
+    "n": 1140
    },
    "bus": {
     "yen": 25200.0,
-    "n": 1390
+    "n": 1393
    },
    "own_car": {
     "yen": 11700.0,
-    "n": 11564
+    "n": 11554
    },
    "rental_car": {
     "yen": 32700.0,
-    "n": 1771
+    "n": 1770
    },
    "other": {
-    "yen": 22900.0,
-    "n": 957
+    "yen": 23000.0,
+    "n": 959
    }
   },
   "fukui_residents": {
@@ -36,11 +36,11 @@
    },
    "own_car": {
     "yen": 3900.0,
-    "n": 4360
+    "n": 4362
    },
    "rental_car": {
-    "yen": 15000.0,
-    "n": 40
+    "yen": 15300.0,
+    "n": 39
    },
    "other": {
     "yen": 6800.0,
@@ -54,8 +54,8 @@
   "source": "code4fukui/fukui-kanko-survey (Fukui Prefecture tourism survey), 福井県内での交通手段",
   "url": "https://github.com/code4fukui/fukui-kanko-survey",
   "licence": "CC BY 4.0",
-  "from": "2025-12-01",
-  "to": "2026-11-30"
+  "from": "2025-12-02",
+  "to": "2026-12-01"
  },
  "modes": [
   "train",
@@ -67,40 +67,40 @@
  "totals": {
   "last_30_days": {
    "period": [
-    "2026-11-01",
-    "2026-11-30"
+    "2026-11-02",
+    "2026-12-01"
    ],
-   "visitors": 295675,
+   "visitors": 281867,
    "by_mode": {
     "train": {
-     "visitors": 18554,
-     "lo": 14110,
-     "hi": 23128,
-     "share": 0.0628
+     "visitors": 17762,
+     "lo": 13494,
+     "hi": 22154,
+     "share": 0.063
     },
     "bus": {
-     "visitors": 46235,
-     "lo": 38855,
-     "hi": 53617,
-     "share": 0.1564
+     "visitors": 44120,
+     "lo": 37065,
+     "hi": 51177,
+     "share": 0.1565
     },
     "own_car": {
-     "visitors": 178352,
-     "lo": 168450,
-     "hi": 188255,
-     "share": 0.6032
+     "visitors": 169838,
+     "lo": 160363,
+     "hi": 179313,
+     "share": 0.6025
     },
     "rental_car": {
-     "visitors": 40719,
-     "lo": 33694,
-     "hi": 47744,
-     "share": 0.1377
+     "visitors": 38754,
+     "lo": 32040,
+     "hi": 45467,
+     "share": 0.1375
     },
     "other": {
-     "visitors": 11817,
-     "lo": 7839,
-     "hi": 15793,
-     "share": 0.04
+     "visitors": 11393,
+     "lo": 7571,
+     "hi": 15216,
+     "share": 0.0404
     }
    }
   },
@@ -112,34 +112,34 @@
    "visitors": 3568975,
    "by_mode": {
     "train": {
-     "visitors": 210467,
-     "lo": 160826,
-     "hi": 261478,
-     "share": 0.059
+     "visitors": 209723,
+     "lo": 160146,
+     "hi": 260668,
+     "share": 0.0588
     },
     "bus": {
-     "visitors": 550919,
-     "lo": 467305,
-     "hi": 634533,
-     "share": 0.1544
+     "visitors": 550469,
+     "lo": 466885,
+     "hi": 634052,
+     "share": 0.1542
     },
     "own_car": {
-     "visitors": 2168784,
-     "lo": 2056096,
-     "hi": 2281470,
-     "share": 0.6077
+     "visitors": 2170459,
+     "lo": 2057807,
+     "hi": 2283109,
+     "share": 0.6081
     },
     "rental_car": {
-     "visitors": 502689,
-     "lo": 422270,
-     "hi": 583106,
-     "share": 0.1408
+     "visitors": 502123,
+     "lo": 421744,
+     "hi": 582507,
+     "share": 0.1407
     },
     "other": {
-     "visitors": 136118,
-     "lo": 91604,
-     "hi": 180633,
-     "share": 0.0381
+     "visitors": 136202,
+     "lo": 91679,
+     "hi": 180721,
+     "share": 0.0382
     }
    }
   }
@@ -181,32 +181,32 @@
     "route": 0.2447,
     "tour": 0.0276
    },
-   "visitors_30d": 70905,
+   "visitors_30d": 67983,
    "by_mode_30d": {
     "train": {
-     "visitors": 5867,
-     "lo": 4252,
-     "hi": 7482
+     "visitors": 5625,
+     "lo": 4076,
+     "hi": 7173
     },
     "bus": {
-     "visitors": 19303,
-     "lo": 16694,
-     "hi": 21913
+     "visitors": 18508,
+     "lo": 16006,
+     "hi": 21010
     },
     "own_car": {
-     "visitors": 30595,
-     "lo": 27692,
-     "hi": 33499
+     "visitors": 29334,
+     "lo": 26550,
+     "hi": 32118
     },
     "rental_car": {
-     "visitors": 12806,
-     "lo": 10551,
-     "hi": 15061
+     "visitors": 12278,
+     "lo": 10116,
+     "hi": 14440
     },
     "other": {
-     "visitors": 2334,
-     "lo": 1288,
-     "hi": 3380
+     "visitors": 2238,
+     "lo": 1235,
+     "hi": 3241
     }
    },
    "official_annual_2025": 651000.0,
@@ -249,14 +249,14 @@
    "responses": 878,
    "shares": {
     "train": {
-     "share": 0.298975,
-     "lo": 0.268692,
-     "hi": 0.329258
+     "share": 0.297836,
+     "lo": 0.267587,
+     "hi": 0.328085
     },
     "bus": {
-     "share": 0.096241,
-     "lo": 0.076733,
-     "hi": 0.11575
+     "share": 0.098519,
+     "lo": 0.078807,
+     "hi": 0.118232
     },
     "own_car": {
      "share": 0.327449,
@@ -264,9 +264,9 @@
      "hi": 0.35849
     },
     "rental_car": {
-     "share": 0.080296,
-     "lo": 0.062321,
-     "hi": 0.098272
+     "share": 0.079157,
+     "lo": 0.061299,
+     "hi": 0.097016
     },
     "other": {
      "share": 0.197039,
@@ -275,7 +275,7 @@
     }
    },
    "bus_kind": {
-    "route": 0.0763,
+    "route": 0.0786,
     "tour": 0.0199
    },
    "visitors_30d": null,
@@ -292,92 +292,92 @@
     "かつやま恐竜の森 エリア",
     "スーベニアショップふらぷとる エリア"
    ],
-   "responses": 1831,
+   "responses": 1830,
    "shares": {
     "train": {
-     "share": 0.052977,
-     "lo": 0.042717,
-     "hi": 0.063236
+     "share": 0.052459,
+     "lo": 0.042244,
+     "hi": 0.062674
     },
     "bus": {
-     "share": 0.131076,
-     "lo": 0.115618,
-     "hi": 0.146534
+     "share": 0.131148,
+     "lo": 0.115681,
+     "hi": 0.146614
     },
     "own_car": {
-     "share": 0.638176,
-     "lo": 0.616165,
-     "hi": 0.660186
+     "share": 0.639071,
+     "lo": 0.617066,
+     "hi": 0.661076
     },
     "rental_car": {
-     "share": 0.148553,
-     "lo": 0.132262,
-     "hi": 0.164843
+     "share": 0.148087,
+     "lo": 0.131814,
+     "hi": 0.164361
     },
     "other": {
-     "share": 0.029219,
-     "lo": 0.021505,
-     "hi": 0.036933
+     "share": 0.029235,
+     "lo": 0.021516,
+     "hi": 0.036954
     }
    },
    "bus_kind": {
-    "route": 0.0666,
-    "tour": 0.0644
+    "route": 0.0667,
+    "tour": 0.0645
    },
-   "visitors_30d": 89922,
+   "visitors_30d": 81757,
    "by_mode_30d": {
     "train": {
-     "visitors": 4764,
-     "lo": 3841,
-     "hi": 5686
+     "visitors": 4289,
+     "lo": 3454,
+     "hi": 5124
     },
     "bus": {
-     "visitors": 11787,
-     "lo": 10397,
-     "hi": 13177
+     "visitors": 10722,
+     "lo": 9458,
+     "hi": 11987
     },
     "own_car": {
-     "visitors": 57386,
-     "lo": 55407,
-     "hi": 59365
+     "visitors": 52249,
+     "lo": 50449,
+     "hi": 54048
     },
     "rental_car": {
-     "visitors": 13358,
-     "lo": 11893,
-     "hi": 14823
+     "visitors": 12107,
+     "lo": 10777,
+     "hi": 13438
     },
     "other": {
-     "visitors": 2627,
-     "lo": 1934,
-     "hi": 3321
+     "visitors": 2390,
+     "lo": 1759,
+     "hi": 3021
     }
    },
    "official_annual_2025": 1298975.0,
    "by_mode_year": {
     "train": {
-     "visitors": 68816,
-     "lo": 55488,
-     "hi": 82142
+     "visitors": 68143,
+     "lo": 54874,
+     "hi": 81412
     },
     "bus": {
-     "visitors": 170264,
-     "lo": 150185,
-     "hi": 190344
+     "visitors": 170358,
+     "lo": 150267,
+     "hi": 190448
     },
     "own_car": {
-     "visitors": 828975,
-     "lo": 800383,
-     "hi": 857565
+     "visitors": 830137,
+     "lo": 801553,
+     "hi": 858721
     },
     "rental_car": {
-     "visitors": 192967,
-     "lo": 171805,
-     "hi": 214127
+     "visitors": 192361,
+     "lo": 171223,
+     "hi": 213501
     },
     "other": {
-     "visitors": 37955,
-     "lo": 27934,
-     "hi": 47975
+     "visitors": 37976,
+     "lo": 27949,
+     "hi": 48002
     }
    },
    "visitor_measure": "reservations",
@@ -389,92 +389,92 @@
    "survey_areas": [
     "レインボーライン エリア"
    ],
-   "responses": 309,
+   "responses": 310,
    "shares": {
     "train": {
-     "share": 0.003236,
+     "share": 0.003226,
      "lo": 0.0,
-     "hi": 0.009569
+     "hi": 0.009538
     },
     "bus": {
-     "share": 0.106796,
-     "lo": 0.072359,
-     "hi": 0.141233
+     "share": 0.106452,
+     "lo": 0.072119,
+     "hi": 0.140785
     },
     "own_car": {
-     "share": 0.788026,
-     "lo": 0.742455,
-     "hi": 0.833597
+     "share": 0.78871,
+     "lo": 0.743266,
+     "hi": 0.834153
     },
     "rental_car": {
-     "share": 0.082524,
-     "lo": 0.051844,
-     "hi": 0.113205
+     "share": 0.082258,
+     "lo": 0.051672,
+     "hi": 0.112844
     },
     "other": {
-     "share": 0.019417,
-     "lo": 0.004032,
-     "hi": 0.034803
+     "share": 0.019355,
+     "lo": 0.004018,
+     "hi": 0.034691
     }
    },
    "bus_kind": {
     "route": 0.0129,
-    "tour": 0.0939
+    "tour": 0.0935
    },
-   "visitors_30d": 42991,
+   "visitors_30d": 40562,
    "by_mode_30d": {
     "train": {
-     "visitors": 139,
+     "visitors": 131,
      "lo": 0,
-     "hi": 411
+     "hi": 387
     },
     "bus": {
-     "visitors": 4591,
-     "lo": 3111,
-     "hi": 6072
+     "visitors": 4318,
+     "lo": 2925,
+     "hi": 5711
     },
     "own_car": {
-     "visitors": 33878,
-     "lo": 31919,
-     "hi": 35837
+     "visitors": 31992,
+     "lo": 30148,
+     "hi": 33835
     },
     "rental_car": {
-     "visitors": 3548,
-     "lo": 2229,
-     "hi": 4867
+     "visitors": 3337,
+     "lo": 2096,
+     "hi": 4577
     },
     "other": {
-     "visitors": 835,
-     "lo": 173,
-     "hi": 1496
+     "visitors": 785,
+     "lo": 163,
+     "hi": 1407
     }
    },
    "official_annual_2025": 443000.0,
    "by_mode_year": {
     "train": {
-     "visitors": 1434,
+     "visitors": 1429,
      "lo": 0,
-     "hi": 4239
+     "hi": 4225
     },
     "bus": {
-     "visitors": 47311,
-     "lo": 32055,
-     "hi": 62566
+     "visitors": 47158,
+     "lo": 31949,
+     "hi": 62368
     },
     "own_car": {
-     "visitors": 349096,
-     "lo": 328908,
-     "hi": 369283
+     "visitors": 349399,
+     "lo": 329267,
+     "hi": 369530
     },
     "rental_car": {
-     "visitors": 36558,
-     "lo": 22967,
-     "hi": 50150
+     "visitors": 36440,
+     "lo": 22891,
+     "hi": 49990
     },
     "other": {
-     "visitors": 8602,
-     "lo": 1786,
-     "hi": 15418
+     "visitors": 8574,
+     "lo": 1780,
+     "hi": 15368
     }
    },
    "visitor_measure": "vehicles",
@@ -487,92 +487,92 @@
     "あわら温泉 エリア",
     "あわら湯のまち エリア"
    ],
-   "responses": 672,
+   "responses": 671,
    "shares": {
     "train": {
-     "share": 0.105655,
-     "lo": 0.082413,
-     "hi": 0.128896
+     "share": 0.105812,
+     "lo": 0.082538,
+     "hi": 0.129087
     },
     "bus": {
-     "share": 0.081845,
-     "lo": 0.061119,
-     "hi": 0.102572
+     "share": 0.081967,
+     "lo": 0.061211,
+     "hi": 0.102723
     },
     "own_car": {
-     "share": 0.636161,
-     "lo": 0.599785,
-     "hi": 0.672536
+     "share": 0.635618,
+     "lo": 0.599204,
+     "hi": 0.672033
     },
     "rental_car": {
-     "share": 0.096726,
-     "lo": 0.074377,
-     "hi": 0.119075
+     "share": 0.09687,
+     "lo": 0.07449,
+     "hi": 0.119251
     },
     "other": {
-     "share": 0.079613,
-     "lo": 0.059146,
-     "hi": 0.10008
+     "share": 0.079732,
+     "lo": 0.059236,
+     "hi": 0.100228
     }
    },
    "bus_kind": {
-    "route": 0.0625,
-    "tour": 0.0193
+    "route": 0.0626,
+    "tour": 0.0194
    },
-   "visitors_30d": 65588,
+   "visitors_30d": 64791,
    "by_mode_30d": {
     "train": {
-     "visitors": 6930,
-     "lo": 5405,
-     "hi": 8454
+     "visitors": 6856,
+     "lo": 5348,
+     "hi": 8364
     },
     "bus": {
-     "visitors": 5368,
-     "lo": 4009,
-     "hi": 6727
+     "visitors": 5311,
+     "lo": 3966,
+     "hi": 6656
     },
     "own_car": {
-     "visitors": 41725,
-     "lo": 39339,
-     "hi": 44110
+     "visitors": 41182,
+     "lo": 38823,
+     "hi": 43542
     },
     "rental_car": {
-     "visitors": 6344,
-     "lo": 4878,
-     "hi": 7810
+     "visitors": 6276,
+     "lo": 4826,
+     "hi": 7726
     },
     "other": {
-     "visitors": 5222,
-     "lo": 3879,
-     "hi": 6564
+     "visitors": 5166,
+     "lo": 3838,
+     "hi": 6494
     }
    },
    "official_annual_2025": 658000.0,
    "by_mode_year": {
     "train": {
-     "visitors": 69521,
-     "lo": 54228,
-     "hi": 84814
+     "visitors": 69624,
+     "lo": 54310,
+     "hi": 84939
     },
     "bus": {
-     "visitors": 53854,
-     "lo": 40216,
-     "hi": 67492
+     "visitors": 53934,
+     "lo": 40277,
+     "hi": 67592
     },
     "own_car": {
-     "visitors": 418594,
-     "lo": 394659,
-     "hi": 442529
+     "visitors": 418237,
+     "lo": 394276,
+     "hi": 442198
     },
     "rental_car": {
-     "visitors": 63646,
-     "lo": 48940,
-     "hi": 78351
+     "visitors": 63740,
+     "lo": 49014,
+     "hi": 78467
     },
     "other": {
-     "visitors": 52385,
-     "lo": 38918,
-     "hi": 65853
+     "visitors": 52464,
+     "lo": 38977,
+     "hi": 65950
     }
    },
    "visitor_measure": "hotel_guests",
@@ -585,92 +585,92 @@
     "大本山 永平寺 エリア",
     "永平寺門前 エリア"
    ],
-   "responses": 1431,
+   "responses": 1430,
    "shares": {
     "train": {
-     "share": 0.032495,
-     "lo": 0.023308,
-     "hi": 0.041682
+     "share": 0.032168,
+     "lo": 0.023023,
+     "hi": 0.041313
     },
     "bus": {
-     "share": 0.197414,
-     "lo": 0.17679,
-     "hi": 0.218038
+     "share": 0.196503,
+     "lo": 0.175908,
+     "hi": 0.217099
     },
     "own_car": {
-     "share": 0.562194,
-     "lo": 0.536489,
-     "hi": 0.587899
+     "share": 0.563287,
+     "lo": 0.53758,
+     "hi": 0.588994
     },
     "rental_car": {
-     "share": 0.177498,
-     "lo": 0.157701,
-     "hi": 0.197295
+     "share": 0.177622,
+     "lo": 0.157813,
+     "hi": 0.197432
     },
     "other": {
-     "share": 0.030398,
-     "lo": 0.021503,
-     "hi": 0.039294
+     "share": 0.03042,
+     "lo": 0.021518,
+     "hi": 0.039321
     }
    },
    "bus_kind": {
-    "route": 0.1474,
+    "route": 0.1465,
     "tour": 0.05
    },
-   "visitors_30d": 26269,
+   "visitors_30d": 26774,
    "by_mode_30d": {
     "train": {
-     "visitors": 854,
-     "lo": 612,
-     "hi": 1095
+     "visitors": 861,
+     "lo": 616,
+     "hi": 1106
     },
     "bus": {
-     "visitors": 5186,
-     "lo": 4644,
-     "hi": 5728
+     "visitors": 5261,
+     "lo": 4710,
+     "hi": 5813
     },
     "own_car": {
-     "visitors": 14768,
-     "lo": 14093,
-     "hi": 15444
+     "visitors": 15081,
+     "lo": 14393,
+     "hi": 15770
     },
     "rental_car": {
-     "visitors": 4663,
-     "lo": 4143,
-     "hi": 5183
+     "visitors": 4756,
+     "lo": 4225,
+     "hi": 5286
     },
     "other": {
-     "visitors": 799,
-     "lo": 565,
-     "hi": 1032
+     "visitors": 814,
+     "lo": 576,
+     "hi": 1053
     }
    },
    "official_annual_2025": 518000,
    "by_mode_year": {
     "train": {
-     "visitors": 16832,
-     "lo": 12074,
-     "hi": 21591
+     "visitors": 16663,
+     "lo": 11926,
+     "hi": 21400
     },
     "bus": {
-     "visitors": 102260,
-     "lo": 91577,
-     "hi": 112944
+     "visitors": 101789,
+     "lo": 91120,
+     "hi": 112457
     },
     "own_car": {
-     "visitors": 291216,
-     "lo": 277901,
-     "hi": 304532
+     "visitors": 291783,
+     "lo": 278466,
+     "hi": 305099
     },
     "rental_car": {
-     "visitors": 91944,
-     "lo": 81689,
-     "hi": 102199
+     "visitors": 92008,
+     "lo": 81747,
+     "hi": 102270
     },
     "other": {
-     "visitors": 15746,
-     "lo": 11139,
-     "hi": 20354
+     "visitors": 15758,
+     "lo": 11146,
+     "hi": 20368
     }
    },
    "visitor_measure": "proxy_survey",
