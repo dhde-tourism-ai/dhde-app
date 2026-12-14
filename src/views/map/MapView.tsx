@@ -178,7 +178,7 @@ export default function MapView({ registry, dashboard, economics, economicsError
   const { t: tr, lang } = useLang()
   const narrow = useIsNarrow()
   const [url] = useState(readUrlState)
-  const [basemap, setBasemap] = useState<BasemapId>(url.base ?? 'hybrid')
+  const [basemap, setBasemap] = useState<BasemapId>(url.base ?? 'dark')
   const [active, setActive] = useState<Set<LayerId>>(() => new Set((url.layers ?? (SITE_ID ? readStoredLayers() ?? ['people', 'weather', 'transport', 'rail', 'survey', 'social', 'reviews', 'sentiment'] as LayerId[] : DEFAULT_LAYERS))))
   const [showPrecip, setShowPrecip] = useState(true)
   const [tIdx, setT] = useState<number | null>(url.t)
