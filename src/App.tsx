@@ -10,6 +10,9 @@ import type { IconName } from './lib/icons'
 import { fmtDate } from './lib/format'
 import { Loading, LoadError } from './components/StateMsg'
 
+/** The published DHDE method paper (open access). */
+const PAPER_URL = 'https://doi.org/10.1016/j.measurement.2026.122500'
+
 // Every view is its own chunk (Leaflet for the map, recharts for Nodes and Strategy).
 const MapView = lazy(() => import('./views/map/MapView'))
 const StrategyView = import.meta.env.VITE_SITE ? () => null : lazy(() => import('./views/strategy/StrategyView'))
@@ -107,6 +110,15 @@ export default function App() {
         )}
 
         <div className="appbar-right">
+          <a
+            className="paper-chip"
+            href={PAPER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t('Khanzada & Takemoto (2026), Measurement 287, 122500 (Elsevier, open access)', 'Khanzada・竹本 (2026)、Measurement 287, 122500（Elsevier、オープンアクセス）')}
+          >
+            <span className="paper-text">{t('Paper', '論文', 'البحث')}</span>
+          </a>
           {generated && (
             <span className={`fresh-chip ${isDemo ? 'stale' : ''}`} title={
                 isDemo
@@ -192,6 +204,8 @@ export default function App() {
       {route.view !== 'map' && (
         <footer className="site-foot">
           DHDE · {t('Fukui Tourism Intelligence', '福井観光インテリジェンス')} · {t('Distributed Human Data Engine, Sakura Science Program. Node forecasts from the FTAS pipeline.', '分散型ヒューマンデータエンジン（さくらサイエンスプログラム）。ノード予測はFTASパイプラインより。')}
+          {' · '}
+          <a href={PAPER_URL} target="_blank" rel="noopener noreferrer">{t('Method paper: Measurement (Elsevier), 2026', '手法論文：Measurement（Elsevier）、2026年')}</a>
         </footer>
       )}
     </div>
