@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-16T11:50:14Z",
+ "generated_at": "2026-12-17T06:08:22Z",
  "timezone": "Asia/Tokyo",
  "hub": "fukui_station",
  "reference_days": {
-  "weekday": "2026-12-16",
+  "weekday": "2026-12-23",
   "saturday": "2026-12-19",
   "sunday": "2026-12-20"
  },
  "timetable_dates": {
   "weekday": {
-   "keifuku_bus": "2026-12-16",
-   "katsuyama_city_bus": "2026-12-16",
-   "eiheiji_town_bus": "2026-12-16",
-   "sakai_city_bus": "2026-12-16"
+   "keifuku_bus": "2026-12-23",
+   "katsuyama_city_bus": "2026-12-23",
+   "eiheiji_town_bus": "2026-12-23",
+   "sakai_city_bus": "2026-12-23"
   },
   "saturday": {
    "keifuku_bus": "2026-12-19",
