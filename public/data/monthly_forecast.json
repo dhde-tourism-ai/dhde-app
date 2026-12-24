@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T06:17:26Z",
+  "generated_at": "2026-12-24T06:24:49Z",
   "source": {
     "repo": "dhde-tourism-ai/dhde-preprocessing-model",
     "commit": "de18acb"
@@ -1272,10 +1272,10 @@
       "label": "Fukui guest-nights",
       "label_ja": "福井県の延べ宿泊者数",
       "model": "seasonal_naive",
-      "backtest_mape_pct": 9.2,
-      "baseline_mape_pct": 9.2,
+      "backtest_mape_pct": 8.9,
+      "baseline_mape_pct": 8.9,
       "range_rough": false,
-      "data_through": "2026-09",
+      "data_through": "2026-10",
       "comparable_from": "2023-01",
       "actual": [
         {
@@ -1457,15 +1457,13 @@
         {
           "month": "2026-09",
           "value": 344650.0
+        },
+        {
+          "month": "2026-10",
+          "value": 345780.0
         }
       ],
       "forecast": [
-        {
-          "month": "2026-10",
-          "predicted": 355610.0,
-          "low": 323966.0,
-          "high": 460579.0
-        },
         {
           "month": "2026-11",
           "predicted": 404810.0,
@@ -1531,6 +1529,12 @@
           "predicted": 344650.0,
           "low": 313981.0,
           "high": 446384.0
+        },
+        {
+          "month": "2027-10",
+          "predicted": 345780.0,
+          "low": 315010.0,
+          "high": 447847.0
         }
       ]
     },
@@ -1540,10 +1544,10 @@
       "label": "Fukui guest-nights, Japanese",
       "label_ja": "福井県の延べ宿泊者数（日本人）",
       "model": "seasonal_naive",
-      "backtest_mape_pct": 9.2,
-      "baseline_mape_pct": 9.2,
+      "backtest_mape_pct": 9.0,
+      "baseline_mape_pct": 9.0,
       "range_rough": false,
-      "data_through": "2026-09",
+      "data_through": "2026-10",
       "comparable_from": "2023-01",
       "actual": [
         {
@@ -1725,15 +1729,13 @@
         {
           "month": "2026-09",
           "value": 335800.0
+        },
+        {
+          "month": "2026-10",
+          "value": 333410.0
         }
       ],
       "forecast": [
-        {
-          "month": "2026-10",
-          "predicted": 346510.0,
-          "low": 311894.0,
-          "high": 445948.0
-        },
         {
           "month": "2026-11",
           "predicted": 392590.0,
@@ -1799,6 +1801,12 @@
           "predicted": 335800.0,
           "low": 302253.0,
           "high": 432165.0
+        },
+        {
+          "month": "2027-10",
+          "predicted": 333410.0,
+          "low": 300102.0,
+          "high": 429089.0
         }
       ]
     },
@@ -1808,10 +1816,10 @@
       "label": "Fukui guest-nights, foreign",
       "label_ja": "福井県の延べ宿泊者数（外国人）",
       "model": "seasonal_naive",
-      "backtest_mape_pct": 18.5,
-      "baseline_mape_pct": 18.5,
+      "backtest_mape_pct": 18.8,
+      "baseline_mape_pct": 18.8,
       "range_rough": false,
-      "data_through": "2026-09",
+      "data_through": "2026-10",
       "comparable_from": "2023-01",
       "actual": [
         {
@@ -1993,15 +2001,13 @@
         {
           "month": "2026-09",
           "value": 8850.0
+        },
+        {
+          "month": "2026-10",
+          "value": 12370.0
         }
       ],
       "forecast": [
-        {
-          "month": "2026-10",
-          "predicted": 9100.0,
-          "low": 8690.0,
-          "high": 16201.0
-        },
         {
           "month": "2026-11",
           "predicted": 12220.0,
@@ -2067,6 +2073,12 @@
           "predicted": 8850.0,
           "low": 8451.0,
           "high": 15756.0
+        },
+        {
+          "month": "2027-10",
+          "predicted": 12370.0,
+          "low": 11812.0,
+          "high": 22023.0
         }
       ]
     }
