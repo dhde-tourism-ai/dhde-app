@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-26T06:15:23Z",
+ "generated_at": "2026-12-27T06:01:26Z",
  "timezone": "Asia/Tokyo",
  "hub": "fukui_station",
  "reference_days": {
   "weekday": "2026-12-30",
-  "saturday": "2026-12-26",
+  "saturday": "2027-01-02",
   "sunday": "2026-12-27"
  },
  "timetable_dates": {
@@ -15,10 +15,10 @@
    "sakai_city_bus": "2026-12-30"
   },
   "saturday": {
-   "keifuku_bus": "2026-12-26",
-   "katsuyama_city_bus": "2026-12-26",
-   "eiheiji_town_bus": "2026-12-26",
-   "sakai_city_bus": "2026-12-26"
+   "keifuku_bus": "2027-01-02",
+   "katsuyama_city_bus": "2027-01-02",
+   "eiheiji_town_bus": "2027-01-02",
+   "sakai_city_bus": "2027-01-02"
   },
   "sunday": {
    "keifuku_bus": "2026-12-27",
@@ -416,212 +416,198 @@
       }
      ],
      "from_hub": {
-      "journeys": 10,
-      "fastest_min": 100,
+      "journeys": 6,
+      "fastest_min": 147,
       "fastest": {
-       "depart": "10:14",
-       "arrive": "11:54",
+       "depart": "10:50",
+       "arrive": "13:17",
        "stop": 639,
-       "fare_yen": 1760,
-       "minutes": 100,
+       "fare_yen": 2520,
+       "minutes": 147,
        "legs": [
         {
          "mode": "bus",
-         "route": "10 越前海岸ブルーライン",
+         "route": "永平寺ライナー",
          "feed": "keifuku_bus",
-         "from": "駅前大通り",
-         "depart": "10:14",
-         "to": "福井総合病院",
-         "arrive": "10:39",
-         "fare_yen": 570
-        },
-        {
-         "mode": "bus",
-         "route": "80 鶉三国線",
-         "feed": "keifuku_bus",
-         "from": "福井総合病院",
+         "from": "福井駅東口",
          "depart": "10:50",
-         "to": "三国駅",
-         "arrive": "11:16",
-         "fare_yen": 700
+         "to": "荒谷",
+         "arrive": "11:12",
+         "fare_yen": 630
         },
         {
          "mode": "walk",
-         "from": "三国駅",
-         "to": "三國湊北前通り",
-         "minutes": 7
+         "from": "荒谷",
+         "to": "荒谷",
+         "minutes": 3
+        },
+        {
+         "mode": "bus",
+         "route": "86 芦原丸岡永平寺線（長屋経由）",
+         "feed": "keifuku_bus",
+         "from": "荒谷",
+         "depart": "11:17",
+         "to": "芦原温泉駅",
+         "arrive": "12:14",
+         "fare_yen": 1100
+        },
+        {
+         "mode": "walk",
+         "from": "芦原温泉駅",
+         "to": "芦原温泉駅",
+         "minutes": 3
         },
         {
          "mode": "bus",
          "route": "97 東尋坊線",
          "feed": "keifuku_bus",
-         "from": "三國湊北前通り",
-         "depart": "11:25",
-         "to": "龍翔博物館前",
-         "arrive": "11:35",
-         "fare_yen": 170
-        },
-        {
-         "mode": "bus",
-         "route": "96 東尋坊線",
-         "feed": "keifuku_bus",
-         "from": "龍翔博物館前",
-         "depart": "11:40",
+         "from": "芦原温泉駅",
+         "depart": "12:40",
          "to": "東尋坊",
-         "arrive": "11:54",
-         "fare_yen": 320
+         "arrive": "13:17",
+         "fare_yen": 790
         }
        ]
       },
       "recommended": {
-       "depart": "10:14",
-       "arrive": "11:54",
+       "depart": "10:50",
+       "arrive": "13:17",
        "stop": 639,
-       "fare_yen": 1590,
-       "minutes": 100,
+       "fare_yen": 2350,
+       "minutes": 147,
        "legs": [
         {
          "mode": "bus",
-         "route": "10 越前海岸ブルーライン",
+         "route": "永平寺ライナー",
          "feed": "keifuku_bus",
-         "from": "駅前大通り",
-         "depart": "10:14",
-         "to": "福井総合病院",
-         "arrive": "10:39",
-         "fare_yen": 570
+         "from": "福井駅東口",
+         "depart": "10:50",
+         "to": "京善",
+         "arrive": "11:09",
+         "fare_yen": 520
         },
         {
          "mode": "bus",
-         "route": "80 鶉三国線",
+         "route": "86 芦原丸岡永平寺線（長屋経由）",
          "feed": "keifuku_bus",
-         "from": "福井総合病院",
-         "depart": "10:50",
-         "to": "三国駅",
-         "arrive": "11:16",
-         "fare_yen": 700
+         "from": "京善",
+         "depart": "11:20",
+         "to": "芦原温泉駅",
+         "arrive": "12:14",
+         "fare_yen": 1040
         },
         {
          "mode": "walk",
-         "from": "三国駅",
-         "to": "三国図書館",
-         "minutes": 7
-        },
-        {
-         "mode": "bus",
-         "route": "96 東尋坊線",
-         "feed": "keifuku_bus",
-         "from": "三国図書館",
-         "depart": "11:41",
-         "to": "東尋坊",
-         "arrive": "11:54",
-         "fare_yen": 320
-        }
-       ]
-      },
-      "typical_min": 140,
-      "first_arrival": "09:54",
-      "after_0900": {
-       "depart": "10:14",
-       "arrive": "11:54",
-       "stop": 639,
-       "fare_yen": 1760,
-       "minutes": 100,
-       "legs": [
-        {
-         "mode": "bus",
-         "route": "10 越前海岸ブルーライン",
-         "feed": "keifuku_bus",
-         "from": "駅前大通り",
-         "depart": "10:14",
-         "to": "福井総合病院",
-         "arrive": "10:39",
-         "fare_yen": 570
-        },
-        {
-         "mode": "bus",
-         "route": "80 鶉三国線",
-         "feed": "keifuku_bus",
-         "from": "福井総合病院",
-         "depart": "10:50",
-         "to": "三国駅",
-         "arrive": "11:16",
-         "fare_yen": 700
-        },
-        {
-         "mode": "walk",
-         "from": "三国駅",
-         "to": "三國湊北前通り",
-         "minutes": 7
+         "from": "芦原温泉駅",
+         "to": "芦原温泉駅",
+         "minutes": 3
         },
         {
          "mode": "bus",
          "route": "97 東尋坊線",
          "feed": "keifuku_bus",
-         "from": "三國湊北前通り",
-         "depart": "11:25",
-         "to": "龍翔博物館前",
-         "arrive": "11:35",
-         "fare_yen": 170
+         "from": "芦原温泉駅",
+         "depart": "12:40",
+         "to": "東尋坊",
+         "arrive": "13:17",
+         "fare_yen": 790
+        }
+       ]
+      },
+      "typical_min": 150,
+      "first_arrival": "13:17",
+      "after_0900": {
+       "depart": "10:50",
+       "arrive": "13:17",
+       "stop": 639,
+       "fare_yen": 2520,
+       "minutes": 147,
+       "legs": [
+        {
+         "mode": "bus",
+         "route": "永平寺ライナー",
+         "feed": "keifuku_bus",
+         "from": "福井駅東口",
+         "depart": "10:50",
+         "to": "荒谷",
+         "arrive": "11:12",
+         "fare_yen": 630
+        },
+        {
+         "mode": "walk",
+         "from": "荒谷",
+         "to": "荒谷",
+         "minutes": 3
         },
         {
          "mode": "bus",
-         "route": "96 東尋坊線",
+         "route": "86 芦原丸岡永平寺線（長屋経由）",
          "feed": "keifuku_bus",
-         "from": "龍翔博物館前",
-         "depart": "11:40",
+         "from": "荒谷",
+         "depart": "11:17",
+         "to": "芦原温泉駅",
+         "arrive": "12:14",
+         "fare_yen": 1100
+        },
+        {
+         "mode": "walk",
+         "from": "芦原温泉駅",
+         "to": "芦原温泉駅",
+         "minutes": 3
+        },
+        {
+         "mode": "bus",
+         "route": "97 東尋坊線",
+         "feed": "keifuku_bus",
+         "from": "芦原温泉駅",
+         "depart": "12:40",
          "to": "東尋坊",
-         "arrive": "11:54",
-         "fare_yen": 320
+         "arrive": "13:17",
+         "fare_yen": 790
         }
        ]
       }
      },
      "to_hub": {
-      "leave": "17:23",
+      "leave": "13:24",
       "from_stop": "東尋坊",
-      "arrive_hub": "19:37",
-      "minutes": 134,
+      "arrive_hub": "15:45",
+      "minutes": 141,
       "legs": [
        {
         "mode": "bus",
-        "route": "85 東尋坊線",
+        "route": "96 東尋坊線",
         "feed": "keifuku_bus",
         "from": "東尋坊",
-        "depart": "17:23",
-        "to": "三国駅",
-        "arrive": "17:33",
-        "fare_yen": 280
+        "depart": "13:24",
+        "to": "芦原温泉駅",
+        "arrive": "14:05",
+        "fare_yen": 790
        },
        {
         "mode": "bus",
-        "route": "80 鶉三国線",
+        "route": "86 芦原丸岡永平寺線（長屋経由）",
         "feed": "keifuku_bus",
-        "from": "三国駅",
-        "depart": "18:30",
-        "to": "福井総合病院",
-        "arrive": "18:56",
-        "fare_yen": 700
-       },
-       {
-        "mode": "walk",
-        "from": "福井総合病院",
-        "to": "福井医療大学",
-        "minutes": 8
-       },
-       {
-        "mode": "bus",
-        "route": "10 越前海岸ブルーライン",
-        "feed": "keifuku_bus",
-        "from": "福井医療大学",
-        "depart": "19:12",
-        "to": "駅前大通り",
-        "arrive": "19:37",
+        "from": "芦原温泉駅",
+        "depart": "14:25",
+        "to": "丸岡城",
+        "arrive": "14:43",
         "fare_yen": 570
+       },
+       {
+        "mode": "bus",
+        "route": "36 県立病院丸岡線",
+        "feed": "keifuku_bus",
+        "from": "丸岡城",
+        "depart": "14:50",
+        "to": "福井駅",
+        "arrive": "15:45",
+        "fare_yen": 670
        }
       ],
-      "fare_yen": 1550
+      "fare_yen": 2030
      },
-     "car_only_after": "17:23",
+     "car_only_after": "13:24",
      "from_far": {
       "kanazawa": {
        "minutes": 67,
@@ -1185,10 +1171,10 @@
      ]
     },
     "saturday": {
-     "departures": 265,
-     "arrivals": 292,
+     "departures": 255,
+     "arrivals": 282,
      "departures_by_mode": {
-      "bus": 265
+      "bus": 255
      },
      "first_departure": "06:00",
      "last_departure": "20:51",
@@ -1231,20 +1217,6 @@
        "trips": 19
       },
       {
-       "id": "keifuku_bus:学園線_A",
-       "name": "12 学園線",
-       "mode": "bus",
-       "feed": "keifuku_bus",
-       "trips": 18
-      },
-      {
-       "id": "keifuku_bus:越前海岸ブルーライン_A",
-       "name": "10 越前海岸ブルーライン",
-       "mode": "bus",
-       "feed": "keifuku_bus",
-       "trips": 17
-      },
-      {
        "id": "keifuku_bus:エンゼルランド線_A",
        "name": "25 エンゼルランド線",
        "mode": "bus",
@@ -1252,15 +1224,22 @@
        "trips": 16
       },
       {
-       "id": "keifuku_bus:運動公園線（道守高校先回り）_A",
-       "name": "70 運動公園線（道守高校先回り）",
+       "id": "keifuku_bus:越前海岸ブルーライン_A",
+       "name": "10 越前海岸ブルーライン",
+       "mode": "bus",
+       "feed": "keifuku_bus",
+       "trips": 15
+      },
+      {
+       "id": "keifuku_bus:運動公園線（ベル前先回り）_A",
+       "name": "71 運動公園線（ベル前先回り）",
        "mode": "bus",
        "feed": "keifuku_bus",
        "trips": 14
       },
       {
-       "id": "keifuku_bus:運動公園線（ベル前先回り）_A",
-       "name": "71 運動公園線（ベル前先回り）",
+       "id": "keifuku_bus:学園線_A",
+       "name": "12 学園線",
        "mode": "bus",
        "feed": "keifuku_bus",
        "trips": 14
@@ -1273,6 +1252,13 @@
        "trips": 14
       },
       {
+       "id": "keifuku_bus:運動公園線（道守高校先回り）_A",
+       "name": "70 運動公園線（道守高校先回り）",
+       "mode": "bus",
+       "feed": "keifuku_bus",
+       "trips": 14
+      },
+      {
        "id": "keifuku_bus:永平寺ライナー_A",
        "name": "永平寺ライナー",
        "mode": "bus",
@@ -1280,8 +1266,8 @@
        "trips": 13
       },
       {
-       "id": "keifuku_bus:すまいるバス_C",
-       "name": "すまいるバス北ルート",
+       "id": "keifuku_bus:すまいるバス_A",
+       "name": "すまいるバス南ルート",
        "mode": "bus",
        "feed": "keifuku_bus",
        "trips": 12
@@ -1294,15 +1280,15 @@
        "trips": 12
       },
       {
-       "id": "keifuku_bus:すまいるバス_D",
-       "name": "すまいるバス西ルート",
+       "id": "keifuku_bus:すまいるバス_C",
+       "name": "すまいるバス北ルート",
        "mode": "bus",
        "feed": "keifuku_bus",
        "trips": 12
       },
       {
-       "id": "keifuku_bus:すまいるバス_A",
-       "name": "すまいるバス南ルート",
+       "id": "keifuku_bus:すまいるバス_D",
+       "name": "すまいるバス西ルート",
        "mode": "bus",
        "feed": "keifuku_bus",
        "trips": 12
@@ -1322,8 +1308,15 @@
        "trips": 6
       },
       {
-       "id": "keifuku_bus:幾久・新田塚線（福井大学前先回り）_A",
-       "name": "21 幾久・新田塚線（福井大学前先回り）",
+       "id": "keifuku_bus:丸岡線_A",
+       "name": "31 丸岡線（田原町経由）",
+       "mode": "bus",
+       "feed": "keifuku_bus",
+       "trips": 5
+      },
+      {
+       "id": "keifuku_bus:大野線_A",
+       "name": "55 大野線",
        "mode": "bus",
        "feed": "keifuku_bus",
        "trips": 5
@@ -1336,15 +1329,8 @@
        "trips": 5
       },
       {
-       "id": "keifuku_bus:丸岡線_A",
-       "name": "31 丸岡線（田原町経由）",
-       "mode": "bus",
-       "feed": "keifuku_bus",
-       "trips": 5
-      },
-      {
-       "id": "keifuku_bus:大野線_A",
-       "name": "55 大野線",
+       "id": "keifuku_bus:幾久・新田塚線（福井大学前先回り）_A",
+       "name": "21 幾久・新田塚線（福井大学前先回り）",
        "mode": "bus",
        "feed": "keifuku_bus",
        "trips": 5
@@ -1364,25 +1350,11 @@
        "trips": 4
       },
       {
-       "id": "keifuku_bus:越前海岸ブルーライン_B",
-       "name": "15 越前海岸ブルーライン",
-       "mode": "bus",
-       "feed": "keifuku_bus",
-       "trips": 3
-      },
-      {
        "id": "keifuku_bus:大野線_B",
        "name": "59 大野線",
        "mode": "bus",
        "feed": "keifuku_bus",
        "trips": 3
-      },
-      {
-       "id": "keifuku_bus:川西三国線_A",
-       "name": "16 川西三国線",
-       "mode": "bus",
-       "feed": "keifuku_bus",
-       "trips": 2
       },
       {
        "id": "keifuku_bus:清水グリーンライン_B",
@@ -1392,15 +1364,15 @@
        "trips": 2
       },
       {
-       "id": "keifuku_bus:越前海岸ブルーライン_C",
-       "name": "14 越前海岸ブルーライン",
+       "id": "keifuku_bus:越前海岸ブルーライン_B",
+       "name": "15 越前海岸ブルーライン",
        "mode": "bus",
        "feed": "keifuku_bus",
-       "trips": 1
+       "trips": 2
       },
       {
-       "id": "keifuku_bus:越前海岸ブルーライン_D",
-       "name": "19 越前海岸ブルーライン",
+       "id": "keifuku_bus:越前海岸ブルーライン_C",
+       "name": "14 越前海岸ブルーライン",
        "mode": "bus",
        "feed": "keifuku_bus",
        "trips": 1
@@ -2017,14 +1989,14 @@
      ]
     },
     "saturday": {
-     "departures": 9,
-     "arrivals": 9,
+     "departures": 8,
+     "arrivals": 8,
      "departures_by_mode": {
-      "bus": 9
+      "bus": 8
      },
-     "first_departure": "08:17",
+     "first_departure": "09:47",
      "last_departure": "17:07",
-     "first_arrival": "08:17",
+     "first_arrival": "09:47",
      "last_arrival": "17:07",
      "routes": [
       {
@@ -2032,7 +2004,7 @@
        "name": "ぐるりん中部方面",
        "mode": "bus",
        "feed": "katsuyama_city_bus",
-       "trips": 7
+       "trips": 6
       },
       {
        "id": "keifuku_bus:恐竜バス_A",
@@ -2043,7 +2015,7 @@
       }
      ],
      "from_hub": {
-      "journeys": 4,
+      "journeys": 2,
       "fastest_min": 60,
       "fastest": {
        "depart": "09:30",
@@ -2083,7 +2055,7 @@
         }
        ]
       },
-      "typical_min": 90,
+      "typical_min": 60,
       "first_arrival": "10:30",
       "after_0900": {
        "depart": "09:30",
@@ -2734,7 +2706,7 @@
       }
      ],
      "from_hub": {
-      "journeys": 10,
+      "journeys": 6,
       "fastest_min": 118,
       "fastest": {
        "depart": "10:50",
@@ -2832,110 +2804,100 @@
         }
        ]
       },
-      "typical_min": 122,
-      "first_arrival": "10:20",
+      "typical_min": 118,
+      "first_arrival": "12:48",
       "after_0900": {
-       "depart": "10:14",
-       "arrive": "12:20",
-       "stop": 1150,
-       "fare_yen": 2170,
-       "minutes": 126,
+       "depart": "10:50",
+       "arrive": "12:48",
+       "stop": 754,
+       "fare_yen": 2030,
+       "minutes": 118,
        "legs": [
         {
          "mode": "bus",
-         "route": "10 越前海岸ブルーライン",
+         "route": "永平寺ライナー",
          "feed": "keifuku_bus",
-         "from": "駅前大通り",
-         "depart": "10:14",
-         "to": "福井総合病院",
-         "arrive": "10:39",
-         "fare_yen": 570
-        },
-        {
-         "mode": "bus",
-         "route": "80 鶉三国線",
-         "feed": "keifuku_bus",
-         "from": "福井総合病院",
+         "from": "福井駅東口",
          "depart": "10:50",
-         "to": "三国駅",
-         "arrive": "11:16",
-         "fare_yen": 700
+         "to": "荒谷",
+         "arrive": "11:12",
+         "fare_yen": 630
         },
         {
          "mode": "walk",
-         "from": "三国駅",
-         "to": "三國湊北前通り",
-         "minutes": 7
+         "from": "荒谷",
+         "to": "荒谷",
+         "minutes": 3
+        },
+        {
+         "mode": "bus",
+         "route": "86 芦原丸岡永平寺線（長屋経由）",
+         "feed": "keifuku_bus",
+         "from": "荒谷",
+         "depart": "11:17",
+         "to": "芦原温泉駅",
+         "arrive": "12:14",
+         "fare_yen": 1100
+        },
+        {
+         "mode": "walk",
+         "from": "芦原温泉駅",
+         "to": "芦原温泉駅",
+         "minutes": 3
         },
         {
          "mode": "bus",
          "route": "97 東尋坊線",
          "feed": "keifuku_bus",
-         "from": "三國湊北前通り",
-         "depart": "11:25",
-         "to": "龍翔博物館前",
-         "arrive": "11:35",
-         "fare_yen": 170
-        },
-        {
-         "mode": "bus",
-         "route": "96 東尋坊線",
-         "feed": "keifuku_bus",
-         "from": "龍翔博物館前",
-         "depart": "11:40",
-         "to": "温泉街入口第２",
-         "arrive": "12:20",
-         "fare_yen": 730
+         "from": "芦原温泉駅",
+         "depart": "12:40",
+         "to": "あわら湯のまち駅",
+         "arrive": "12:48",
+         "fare_yen": 300
         }
        ]
       }
      },
      "to_hub": {
-      "leave": "16:57",
-      "from_stop": "舟津",
-      "arrive_hub": "19:37",
-      "minutes": 160,
+      "leave": "13:52",
+      "from_stop": "あわら湯のまち駅",
+      "arrive_hub": "15:45",
+      "minutes": 113,
       "legs": [
        {
         "mode": "bus",
-        "route": "85 東尋坊線",
+        "route": "96 東尋坊線",
         "feed": "keifuku_bus",
-        "from": "舟津",
-        "depart": "16:57",
-        "to": "三国駅",
-        "arrive": "17:33",
-        "fare_yen": 700
+        "from": "あわら湯のまち駅",
+        "depart": "13:52",
+        "to": "芦原温泉駅",
+        "arrive": "14:05",
+        "fare_yen": 300
        },
        {
         "mode": "bus",
-        "route": "80 鶉三国線",
+        "route": "86 芦原丸岡永平寺線（長屋経由）",
         "feed": "keifuku_bus",
-        "from": "三国駅",
-        "depart": "18:30",
-        "to": "福井総合病院",
-        "arrive": "18:56",
-        "fare_yen": 700
-       },
-       {
-        "mode": "walk",
-        "from": "福井総合病院",
-        "to": "福井医療大学",
-        "minutes": 8
-       },
-       {
-        "mode": "bus",
-        "route": "10 越前海岸ブルーライン",
-        "feed": "keifuku_bus",
-        "from": "福井医療大学",
-        "depart": "19:12",
-        "to": "駅前大通り",
-        "arrive": "19:37",
+        "from": "芦原温泉駅",
+        "depart": "14:25",
+        "to": "丸岡城",
+        "arrive": "14:43",
         "fare_yen": 570
+       },
+       {
+        "mode": "bus",
+        "route": "36 県立病院丸岡線",
+        "feed": "keifuku_bus",
+        "from": "丸岡城",
+        "depart": "14:50",
+        "to": "福井駅",
+        "arrive": "15:45",
+        "fare_yen": 670
        }
       ],
-      "fare_yen": 1970
+      "fare_yen": 1540
      },
-     "car_only_after": "16:57",
+     "car_only_after": "13:52",
      "from_far": {
       "kanazawa": {
        "minutes": 38,
@@ -3585,7 +3547,7 @@
       }
      ],
      "from_hub": {
-      "journeys": 10,
+      "journeys": 9,
       "fastest_min": 28,
       "fastest": {
        "depart": "09:50",
@@ -3626,7 +3588,7 @@
        ]
       },
       "typical_min": 28,
-      "first_arrival": "09:54",
+      "first_arrival": "10:18",
       "after_0900": {
        "depart": "09:50",
        "arrive": "10:18",
