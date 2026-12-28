@@ -125,7 +125,7 @@ function parseRakuten(v: unknown): RealNode['rakuten'] {
 }
 
 /** FTAS survey home regions (domestic only: it has no overseas respondents) and purposes of visit. */
-const ORIGIN_LABELS: Record<string, { en: string; ja: string }> = {
+export const ORIGIN_LABELS: Record<string, { en: string; ja: string }> = {
   fukui: { en: 'Fukui', ja: '福井県内' },
   hokuriku: { en: 'Ishikawa, Toyama', ja: '石川・富山' },
   kansai: { en: 'Kansai', ja: '関西' },
@@ -133,7 +133,7 @@ const ORIGIN_LABELS: Record<string, { en: string; ja: string }> = {
   kanto: { en: 'Kanto', ja: '関東' },
   other: { en: 'Rest of Japan', ja: 'その他の地域' },
 }
-const PURPOSE_LABELS: Record<string, { en: string; ja: string }> = {
+export const PURPOSE_LABELS: Record<string, { en: string; ja: string }> = {
   relax_at_inn: { en: 'Relaxing at the inn', ja: '宿でのんびり' },
   onsen: { en: 'Onsen', ja: '温泉' },
   local_food: { en: 'Local food', ja: '地元の食' },
@@ -172,7 +172,18 @@ function parseSurvey(v: unknown): RealNode['survey'] {
 }
 
 /** The model forecast block, or undefined when it's missing or has no usable day. */
-function parseForecast(f: unknown): RealForecast | undefined {
+/** Site mode hourly shares: keep only dates with 24 finite, non-negative fractions. */
+function parseHourlyShare(h: unknown): Record<string, number[]> | undefined {
+  if (!isObj(h)) return undefined
+  const out: Record<string, number[]> = {}
+  for (const [date, shares] of Object.entries(h)) {
+    if (!DATE_RE.test(date) || !Array.isArray(shares) || shares.length !== 24) continue
+    if (shares.every((x) => typeof x === 'number' && Number.isFinite(x) && x >= 0)) out[date] = shares as number[]
+  }
+  return Object.keys(out).length ? out : undefined
+}
+
+function parseForecast(f: unknown, field: 'visitors_est' | 'signal' = 'visitors_est'): RealForecast | undefined {
   if (!isObj(f) || !Array.isArray(f.days)) return undefined
   const days: RealForecastDay[] = f.days
     .filter((r): r is Record<string, unknown> => isObj(r) && typeof r.date === 'string' && DATE_RE.test(r.date))
@@ -186,7 +197,7 @@ function parseForecast(f: unknown): RealForecast | undefined {
       visitors_hi: num(r.visitors_hi),
       week_ahead_missing: r.week_ahead_missing === true,
     }))
-    .filter((r) => r.visitors_est !== null && r.visitors_est >= 0)
+    .filter((r) => (r[field] ?? -1) >= 0)
   if (days.length === 0) return undefined
   return {
     model: str(f.model) ?? 'model',
@@ -263,7 +274,11 @@ export function parseReal(raw: unknown): RealData | null {
       rakuten: parseRakuten(n.rakuten),
       survey: parseSurvey(n.survey),
       forecast: parseForecast(n.forecast),
+      signal_forecast: parseForecast(n.forecast) ? undefined : parseForecast(n.forecast, 'signal'),
       compare_30d: parseCompare(n.compare_30d),
+      hourly_share: parseHourlyShare(n.hourly_share),
+      // Divides crowding capacity, so only a positive fraction is kept.
+      peak_share: (num(n.peak_share) ?? 0) > 0 ? (n.peak_share as number) : undefined,
     }
   }
   if (Object.keys(nodes).length === 0) return null

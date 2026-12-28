@@ -27,6 +27,21 @@ html[lang='ja'] body {
   font-family: var(--font-ja);
 }
 
+html[lang='ar'] body {
+  font-family: var(--font-ar);
+}
+
+/* Headings and labels set in the display/body fonts: Latin first, then the Arabic face (not the system fallback). */
+html[lang='ar'] {
+  --font-display: 'Bricolage Grotesque', 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Charts keep their left-to-right axes in Arabic; flipping them overlaps the axis labels with the bars. */
+html[dir='rtl'] .recharts-wrapper {
+  direction: ltr;
+}
+
 a {
   color: var(--accent-strong);
 }
@@ -62,7 +77,7 @@ table th {
   color: var(--muted);
   font-family: var(--font-ja);
   font-weight: 400;
-  margin-left: 0.4em;
+  margin-inline-start: 0.4em;
   font-size: 0.9em;
 }
 
@@ -82,6 +97,8 @@ table th {
 
 /* ---------------- App bar ---------------- */
 .appbar {
+  /* Keep navigation and language controls in the same place in every locale. */
+  direction: ltr;
   position: sticky;
   top: 0;
   z-index: 1200;
@@ -128,6 +145,15 @@ table th {
   color: var(--text-2);
 }
 
+/* #/site/<node>: the site's name, then what the page is */
+.brand-site {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-2);
+  margin-inline-start: 0.6em;
+}
+
 .tabs {
   display: flex;
   gap: 2px;
@@ -135,7 +161,7 @@ table th {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
-  margin-left: var(--sp-4);
+  margin-inline-start: var(--sp-4);
 }
 
 .tab {
@@ -149,6 +175,10 @@ table th {
   font-weight: 500;
   font-size: 13.5px;
   transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.tab-label {
+  white-space: nowrap;
 }
 
 .tab svg {
@@ -168,7 +198,7 @@ table th {
 }
 
 .appbar-right {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: flex;
   align-items: center;
   gap: var(--sp-2);
@@ -187,6 +217,25 @@ table th {
   white-space: nowrap;
 }
 
+.paper-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 12px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.paper-chip:hover,
+.paper-chip:focus-visible {
+  color: var(--text);
+  border-color: var(--text-2);
+}
+
 .fresh-dot {
   width: 7px;
   height: 7px;
@@ -201,6 +250,7 @@ table th {
 }
 
 .lang-toggle {
+  flex-shrink: 0;
   display: inline-flex;
   padding: 3px;
   border-radius: var(--r-pill);
@@ -209,6 +259,8 @@ table th {
 }
 
 .lang-toggle button {
+  flex-shrink: 0;
+  white-space: nowrap;
   border: 0;
   background: none;
   padding: 4px 10px;
@@ -378,7 +430,7 @@ table th {
   content: '';
   position: absolute;
   top: 2px;
-  left: 2px;
+  inset-inline-start: 2px;
   width: 14px;
   height: 14px;
   border-radius: 50%;
@@ -394,6 +446,10 @@ table th {
 .switch input:checked + .switch-track::after {
   transform: translateX(14px);
   background: var(--accent-ink);
+}
+
+html[dir='rtl'] .switch input:checked + .switch-track::after {
+  transform: translateX(-14px);
 }
 
 .switch input:focus-visible + .switch-track {
@@ -667,11 +723,25 @@ table th {
   flex: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   .brand-sub,
   .fresh-chip .fresh-text-long {
     display: none;
   }
+}
+
+html[dir='rtl'] .appbar .tab-label,
+html[dir='rtl'] .appbar .brand-sub,
+html[dir='rtl'] .appbar .fresh-chip {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+@media (max-width: 480px) {
+  .appbar .brand { display: none; }
+  .appbar .tabs { margin-inline-start: 0; }
+  .appbar .appbar-right { margin-inline-start: auto; }
+  .lang-toggle button { padding-inline: 7px; }
 }
 
 @media (max-width: 720px) {
@@ -694,7 +764,7 @@ table th {
   }
 
   .tabs {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   .tab {
@@ -706,7 +776,7 @@ table th {
   }
 
   .appbar-right {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   .fresh-chip {
@@ -798,13 +868,14 @@ table th {
 .itin {
   list-style: none;
   margin: 6px 0 2px;
-  padding: 0 0 0 10px;
-  border-left: 2px solid var(--line-strong);
+  padding: 0;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--line-strong);
   display: grid;
   gap: 4px;
   font-size: 12px;
   color: var(--text-2);
-  text-align: left;
+  text-align: start;
 }
 
 .itin li {
@@ -852,4 +923,58 @@ details.itin-more summary::before {
 
 details.itin-more[open] summary::before {
   content: '▾ ';
+}
+
+html[dir='rtl'] details.itin-more:not([open]) summary::before {
+  content: '◂ ';
+}
+
+/* Arabic has no italic: a slanted face reads as broken. */
+html[lang='ar'] .itin-walk {
+  font-style: normal;
+}
+
+/* Letter spacing pulls Arabic letters apart (أغسطس became أ غسطس); Arabic has no capitals to space. */
+html[lang='ar'] * {
+  letter-spacing: 0 !important;
+}
+
+/* The mono font has no Arabic letters, so mixed text like "٢٤ أغسطس" fell back letter by letter. */
+html[lang='ar'] {
+  --font-mono: var(--font-ar);
+}
+
+/* Keep all navigation and language choices reachable on 320px phones. */
+@media (max-width: 360px) {
+  .appbar { padding-inline: 6px; gap: 4px; }
+  .appbar .tab { padding-inline: 6px; }
+  .appbar .lang-toggle button { padding-inline: 5px; }
+}
+
+/* Phones: the tabs fill the bar with icon + label; the language switch moves to the bottom-right corner. */
+.mobile-lang { display: none; }
+@media (max-width: 720px) {
+  .appbar .appbar-right { display: none; }
+  .appbar .tabs { flex: 1; min-width: 0; margin-inline-start: 0; justify-content: space-between; }
+  .appbar .tabs { overflow-x: auto; scrollbar-width: none; }
+  .appbar .tab { flex: 0 0 auto; justify-content: center; gap: 3px; padding: 6px 4px; font-size: 12px; }
+  .appbar .tab svg { width: 14px; height: 14px; flex: none; }
+  .appbar .tab .tab-label { display: inline; white-space: nowrap; }
+  .mobile-lang {
+    display: inline-flex;
+    position: fixed;
+    right: 6px;
+    bottom: calc(2px + env(safe-area-inset-bottom, 0px));
+    z-index: 1300;
+    height: 30px;
+    padding: 2px;
+    align-items: center;
+    background: var(--glass, var(--surface));
+    backdrop-filter: blur(8px);
+  }
+  .mobile-lang button { padding: 2px 9px; font-size: 12px; line-height: 20px; }
+}
+@media (max-width: 389px) {
+  .appbar .tab { gap: 3px; padding-inline: 3px; font-size: 11px; }
+  .appbar .tab svg { width: 13px; height: 13px; }
 }

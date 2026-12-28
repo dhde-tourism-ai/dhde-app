@@ -1,3 +1,4 @@
+import { SITE_ID } from '../../../lib/siteMode'
 import { Fragment, useMemo } from 'react'
 import { CircleMarker, Marker, Pane, Tooltip } from 'react-leaflet'
 import L from 'leaflet'
@@ -9,6 +10,7 @@ import { useLang } from '../../../lib/i18n'
 import type { RealNodeMeta } from '../../../types/live'
 import { measureLabel } from '../../../lib/real'
 import { lastSignal } from './cardRows'
+import { methodAr, signalAr } from '../mapText'
 
 const ACCENT = '#8b9dff'
 
@@ -85,7 +87,7 @@ export function PeopleLayer({ nodes, frame, selectedId, onSelect, kanazawa, meta
           )
         }
         if (f.noEstimate) {
-          const sig = lastSignal(meta?.[n.id], day)
+          const sig = SITE_ID ? null : lastSignal(meta?.[n.id], day)
           return (
             <CircleMarker
               key={n.id}
@@ -97,14 +99,14 @@ export function PeopleLayer({ nodes, frame, selectedId, onSelect, kanazawa, meta
               <Tooltip className="map-tip wide" direction="top" offset={[0, -10]}>
                 <div className="tt-head">
                   <span>{t(n.name, n.name_ja)}</span>
-                  <span className="tt-real">{t('Real signal', '実シグナル')}</span>
+                  <span className="tt-real">{SITE_ID ? t('No estimate', '推計なし') : t('Real signal', '実シグナル')}</span>
                 </div>
                 <div className="tt-hero">
                   <b className="num">{sig ? Math.round(sig.v).toLocaleString('en-US') : '—'}</b>
-                  <span>{t('camera detections in the day (not unique visitors)', '1日のカメラ検知数（延べ、来訪者数ではない）')}</span>
+                  <span>{SITE_ID ? t('No daily estimate or published forecast for this date.', 'この日の日別推計・公表予測はありません。') : t('camera detections in the day (not unique visitors)', '1日のカメラ検知数（延べ、来訪者数ではない）')}</span>
                 </div>
                 <div className="tip-sub">
-                  {t('No visitor estimate: there is no official annual count for this site to calibrate against.', '来訪者推計なし：換算に使う公式年間値がありません。')}
+                  {SITE_ID ? meta?.[n.id]?.measure === 'proxy_survey' && t('Survey proxy, low confidence. No model forecast is published.', 'アンケート代理指標・信頼度低。モデル予測はありません。') : t('No visitor estimate: there is no official annual count for this site to calibrate against.', '来訪者推計なし：換算に使う公式年間値がありません。')}
                   {sig && meta?.[n.id] ? ` ${t('Latest', '最新')}: ${meta[n.id].visitors_as_of ?? ''}` : ''}
                 </div>
               </Tooltip>
@@ -127,13 +129,13 @@ export function PeopleLayer({ nodes, frame, selectedId, onSelect, kanazawa, meta
                 pathOptions={{ color: ACCENT, weight: 2.5, fillOpacity: 0, opacity: 0.95 }}
               />
             )}
-            {/* forecast: dashed ring */}
-            <CircleMarker
+            {/* Only published forecasts get a dashed ring in scoped builds. */}
+            {(!SITE_ID || m?.forecast_source_daily[day]) && <CircleMarker
               center={[n.lat, n.lon]}
               radius={rPred}
               interactive={false}
               pathOptions={{ color: '#ffffff', weight: 1.8, dashArray: '3 4', fillOpacity: 0, opacity: 0.9 }}
-            />
+            />}
             {/* actual (or forecast-only) body */}
             <CircleMarker
               center={[n.lat, n.lon]}
@@ -160,13 +162,14 @@ export function PeopleLayer({ nodes, frame, selectedId, onSelect, kanazawa, meta
                 )}
                 <div className="tt-hero">
                   <b className="num">{Math.round(f.onSite).toLocaleString('en-US')}</b>
-                  <span>{f.observed ? t('people on site now', '現在の人数') : t('people on site (forecast)', '予測人数')}</span>
+                  <span>{SITE_ID && f.hourlyEstimate ? t('hourly visitor estimate', '時間別来訪者推計') : f.observed ? t(SITE_ID ? 'daily visitors' : 'people on site now', SITE_ID ? '日別来訪者数' : '現在の人数') : t('people on site (forecast)', '予測人数')}</span>
                 </div>
+                {SITE_ID && m?.measure === 'proxy_survey' && <p>{t('Survey proxy, low confidence. No model forecast is published.', 'アンケート代理指標・信頼度低。モデル予測はありません。')}</p>}
                 <div className="tt-grid">
                   <span className="tt-k">{t('Crowding', '混雑')}</span>
                   <span className="tt-v">
                     <span className="sw" style={{ background: col }}></span>
-                    {t(f.tier.label, f.tier.label_ja)} · {Math.round(f.load * 100)}%
+                    {t(f.tier.label, f.tier.label_ja, f.tier.label_ar)} ·{Math.round(f.load * 100)}%
                   </span>
                   <span className="tt-k">{t('Forecast', '予測')}</span>
                   <span className="tt-v num">
@@ -178,7 +181,7 @@ export function PeopleLayer({ nodes, frame, selectedId, onSelect, kanazawa, meta
                 </div>
                 {m ? (
                   <div className="tip-sub">
-                    {m.method_text ? t(`Method: ${m.method_text}`, `方法：${m.method_text_ja ?? m.method_text}`) : `${t(`Method: ${measureLabel(m.measure)} scaled to the 2025 official annual count`, `方法：${measureLabel(m.measure)}を2025年公式年間値に換算`)} (${m.official_2025?.toLocaleString('en-US') ?? '—'})`} · {t('confidence', '信頼度')} {t(CONF[m.confidence][0], CONF[m.confidence][1])}. {t('Hourly shape simulated.', '時間別の形は模擬。')}
+                    {m.method_text ? t(`Method: ${m.method_text}`, `方法：${m.method_text_ja ?? m.method_text}`, `الطريقة: ${methodAr(m.method_text)}`) : `${t(`Method: ${measureLabel(m.measure)} scaled to the 2025 official annual count`, `方法：${measureLabel(m.measure)}を2025年公式年間値に換算`, `الطريقة: ${signalAr(measureLabel(m.measure))} محوّلة إلى الرقم الرسمي السنوي لعام 2025`)} (${m.official_2025?.toLocaleString('en-US') ?? '—'})`} · {t('confidence', '信頼度')} {t(CONF[m.confidence][0], CONF[m.confidence][1])}. {SITE_ID ? f.hourlyEstimate ? t('Daily estimate spread over measured camera hourly shares or a typical day-type profile.', '日別推計をカメラの実測時間分布または平日・休日の平均分布で配分。') : t('Daily total, held constant across hours.', '日合計を表示。時間別の推計は行いません。') : t('Hourly shape simulated.', '時間別の形は模擬。')}
                   </div>
                 ) : (
                   est && <div className="tip-sub">{t('Estimated measure (proxy / bookings / vehicles)', '推定値（代理指標・予約・車両）')}</div>

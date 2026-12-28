@@ -5,6 +5,7 @@
 - **Map**: full-screen layered map of the six priority nodes. Layer groups: Actions (Action nudges) · Movement (People, Regional density, People flow, Traffic flow) · Conditions (Weather) · Voice of visitor (Survey, Social media, Reviews, Sentiment) · Market (Hotels, Search intent) · Economics. A timeline covers today (hourly) and the next 7 days; an Action nudges panel runs the three nudge loops, each nudge labelled High, Medium or Low priority.
 - **Nodes**: per-node dashboards from `real_data.json` (layout from Dina Belay's dhde-fukui-tourism-dashboard): the last 30 days against the same days 52 weeks earlier, the next 7 days' weather, the last 60 days with the 7-day model forecast and its range, the coming days' forecast, and the real-data action nudges. "All nodes" compares every node side by side. A node's latest count more than 7 days old is flagged Stale. Priority nodes without published data stay selectable with a "data on its way" panel.
 - **Strategy**: the strategy team's five strategic questions (what tourism is worth, visitor flow, visitor value, leaks, returns) as dashboard components.
+- **Site page** (`#/site/rainbow_line`): one partner site on its own page, for showing the site operator. Japanese by default, no tabs, real data only (no Demo layers). A map of the toll road and the summit car parks where cars are counted, the picked day's numbers (visitors, forecast range, cars, demand vs the 2025 average day, weather, Mikata Five Lakes hotel bookings), a strip of the last 3 weeks of counts plus the model forecast, and the week's forecast table. Site geometry (OpenStreetMap) and the hotel area live in `src/lib/sites.ts`; day rows come from `src/lib/site.ts`. Rainbow Line is the only site so far.
 
 Every strategy and economics number shows its status: Real, Estimated, Illustrative or Data pending. Pending values display as "[pending]", never as a made-up number. Every layer running on simulated data shows a **Demo data** badge.
 
@@ -18,6 +19,10 @@ npm run lint
 ```
 
 Shareable map state: `#/map/<node>` opens a node's drawer; `?layers=people,flow,traffic&base=dark&t=38&panel=nudges` sets layers, basemap (`hybrid`, `dark`, `streets`), hour index and the right-hand panel. `?layer=economics` still works.
+
+Scoped builds for Tojinbo, Eiheiji and Rainbow Line reuse the map and forecast
+page with only that site's data. See [Site builds](docs/site-builds.md) for build
+commands, scoping rules, layer policy and how to add a site.
 
 ## Data
 

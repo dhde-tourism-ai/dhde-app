@@ -5,7 +5,7 @@ import { AsOf } from '../../components/AsOf'
 import { Loading, LoadError } from '../../components/StateMsg'
 import { Icon } from '../../components/icons'
 import { useJsonResource } from '../../hooks/useJsonResource'
-import { isEstimatedMeasure, MEASURE_LABEL, nodeSwitcherIds } from '../../lib/nodes'
+import { isEstimatedMeasure, MEASURE_LABEL, MEASURE_LABEL_JA, nodeSwitcherIds } from '../../lib/nodes'
 import { useLang } from '../../lib/i18n'
 import { addDays, jstToday } from '../../lib/nodeFigures'
 import NodeDashboard from './NodeDashboard'
@@ -52,8 +52,8 @@ export default function NodesView({ data: product, selected, onSelect }: Props) 
           </p>
         </div>
         <div className="freshness">
-          <AsOf as_of={asOf ?? undefined} generated_at={real.generated_at} stale={Boolean(asOf && asOf < staleBefore)} label={t('Counts to', '実績')} />
-          {measure && <span className={`measure-tag ${isEstimatedMeasure(measure) ? 'est' : ''}`}>{MEASURE_LABEL[measure]}</span>}
+          {(asOf || !rn) && <AsOf as_of={asOf ?? undefined} generated_at={real.generated_at} stale={Boolean(asOf && asOf < staleBefore)} label={t('Counts to', '実績')} />}
+          {measure && <span className={`measure-tag ${isEstimatedMeasure(measure) ? 'est' : ''}`}>{t(MEASURE_LABEL[measure], MEASURE_LABEL_JA[measure])}</span>}
         </div>
       </div>
 
@@ -90,7 +90,7 @@ export default function NodesView({ data: product, selected, onSelect }: Props) 
             </h2>
             <p className="page-sub">
               {t('No published data for this node yet. Its visitor estimate', 'このノードのデータはまだ公開されていません。来訪者推定')}
-              {measure ? ` (${MEASURE_LABEL[measure].toLowerCase()})` : ''}{' '}
+              {measure ? ` (${t(MEASURE_LABEL[measure], MEASURE_LABEL_JA[measure]).toLowerCase()})` : ''}{' '}
               {t('is being added to the data pipeline and will appear here once it is published.', 'はデータパイプラインに追加中で、公開され次第ここに表示されます。')}
             </p>
             <a className="btn" href={`#/map/${selectedNode}`}>

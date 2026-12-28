@@ -10,7 +10,10 @@ import { CONDITION_LABEL } from '../../lib/live'
 import { dayWeather } from '../../lib/dayWeather'
 import { fmtDate } from '../../lib/format'
 import { useLang } from '../../lib/i18n'
-import { addDays, nodeFigures } from '../../lib/nodeFigures'
+import type { Lang } from '../../lib/i18n'
+import { dayAr, MON_AR } from '../../lib/arFormat'
+import { methodTextAr } from '../../lib/site'
+import { addDays, forecastOf, nodeFigures } from '../../lib/nodeFigures'
 import type { NodeFigures } from '../../lib/nodeFigures'
 
 const S1 = '#3987e5'
@@ -23,14 +26,22 @@ const DOW_JA = '日月火水木金土'
 const fmtNum = (n: number | null | undefined) => (n === null || n === undefined ? '—' : Math.round(n).toLocaleString('en-US'))
 const pct = (v: number | null | undefined) => (v === null || v === undefined ? '?' : `${Math.round(v * 100)}%`)
 
-/** "10/26（月）" or "Mon 26 Oct". */
-function dayName(iso: string, lang: 'en' | 'ja'): string {
+/** "10/26（月）", "Mon 26 Oct" or "الاثنين 26 أكتوبر". */
+function dayName(iso: string, lang: Lang): string {
   const d = new Date(`${iso}T00:00:00Z`)
+  if (lang === 'ar') return dayAr(d)
   if (lang === 'ja') return `${d.getUTCMonth() + 1}/${d.getUTCDate()}（${DOW_JA[d.getUTCDay()]}）`
   return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
 }
 
-const shortDate = (iso: unknown) => (typeof iso === 'string' ? new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' }) : String(iso ?? ''))
+/** Chart dates: "05 Oct", "10/5" or "5 أكتوبر". */
+function shortDate(iso: unknown, lang: Lang): string {
+  if (typeof iso !== 'string') return String(iso ?? '')
+  const d = new Date(`${iso}T00:00:00Z`)
+  if (lang === 'ja') return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`
+  if (lang === 'ar') return `${d.getUTCDate()} ${MON_AR[d.getUTCMonth()]}`
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' })
+}
 
 function Change({ f }: { f: NodeFigures }) {
   const { t } = useLang()
@@ -53,15 +64,15 @@ function NudgeList({ nudges, reg }: { nudges: Nudge[]; reg: RegistryNode[] }) {
         const pr = PRIORITY[priorityOf(n.sev)]
         const node = reg.find((r) => r.id === n.node)
         return (
-          <li key={n.id} className="nudge" style={{ borderLeftColor: pr.colour }}>
-            <div className="nudge-type" title={t(pr.hint_en, pr.hint_ja)}>
-              {t(pr.en, pr.ja)}
+          <li key={n.id} className="nudge" style={{ borderInlineStartColor: pr.colour }}>
+            <div className="nudge-type" title={t(pr.hint_en, pr.hint_ja, pr.hint_ar)}>
+              {t(pr.en, pr.ja, pr.ar)}
               {node ? ` · ${t(node.name, node.name_ja)}` : ''}
             </div>
             <div>
-              <strong>{t(n.title_en, n.title_ja)}</strong>
+              <strong>{t(n.title_en, n.title_ja, n.title_ar)}</strong>
             </div>
-            <div className="muted">{t(n.action_en, n.action_ja)}</div>
+            <div className="muted">{t(n.action_en, n.action_ja, n.action_ar)}</div>
           </li>
         )
       })}
@@ -134,14 +145,14 @@ export default function NodeDashboard({ real, live, market, registry, thresholds
                       <tr key={id} onClick={() => onSelect(id)}>
                         <td>
                           {name(id)}
-                          {!f.visitors && <span className="muted"> · {t('camera detections', 'カメラ検知数')}</span>}
+                          {!f.visitors && <span className="muted"> · {f.asOf ? t('camera detections', 'カメラ検知数') : t('no daily count', '日別の計数なし')}</span>}
                         </td>
                         <td className="num">{fmtNum(f.past30)}</td>
                         <td className="num">{f.lastYear ? fmtNum(f.lastYear) : '—'}</td>
                         <td>
                           <Change f={f} />
                         </td>
-                        <td className="num">{f.next ? `${fmtNum(f.next.total)} (${f.next.days}${t('d', '日')})` : '—'}</td>
+                        <td className="num">{f.next ? `${fmtNum(f.next.total)} (${t(`${f.next.days}d`, `${f.next.days}日`, `${f.next.days} أيام`)})` : '—'}</td>
                         <td className="mono">{f.asOf ? fmtDate(f.asOf, lang) : '—'}</td>
                       </tr>
                     )
@@ -162,15 +173,19 @@ export default function NodeDashboard({ real, live, market, registry, thresholds
 
   const rn = real.nodes[selectedNode]
   const f = nodeFigures(rn, today)
-  const unit = f.visitors ? t('visitors', '人') : t('detections', '検知')
-  const fc = f.visitors ? rn.forecast : undefined
+  const unit = f.visitors ? t('visitors', '人') : t('camera detections', '件')
+  const fc = f.forecast
   const lastCount = f.asOf ?? today
   const chart = [
     ...rn.daily
       .filter((d) => d.date <= lastCount && d.date > addDays(lastCount, -CHART_DAYS))
       .map((d) => ({ date: d.date, actual: f.visitors ? d.visitors_est : d.signal })),
-    ...(fc?.days ?? []).filter((d) => d.date > lastCount).map((d) => ({ date: d.date, forecast: d.visitors_est, range: [d.visitors_lo ?? d.visitors_est, d.visitors_hi ?? d.visitors_est] })),
+    ...(fc?.days ?? []).filter((d) => d.date > lastCount).map((d) => {
+      const { v, lo, hi } = forecastOf(d, f.visitors)
+      return { date: d.date, forecast: v, range: [lo ?? v, hi ?? v] }
+    }),
   ]
+  const counted = f.visitors ? t('Estimated from daily counts', '実績（日別計数からの推計）') : t('Counted', '実績')
   const week = Array.from({ length: 7 }, (_, k) => addDays(today, k))
   const ahead = (fc?.days ?? []).filter((d) => d.date >= today)
 
@@ -182,8 +197,11 @@ export default function NodeDashboard({ real, live, market, registry, thresholds
             {name(selectedNode)}
             <span className="nd-title-sub">{t('Executive summary', '概要')}</span>
           </h2>
-          {rn.calibration.method_text && <p className="nd-desc">{t(rn.calibration.method_text, rn.calibration.method_text_ja)}</p>}
+          {rn.calibration.method_text && <p className="nd-desc">{t(rn.calibration.method_text, rn.calibration.method_text_ja, methodTextAr(rn.calibration.method_text))}</p>}
         </div>
+        {!f.asOf ? (
+          <p className="muted">{t('This site has no daily visitor count yet, so there is no daily forecast. Its weather is below.', 'この地点には日別の来訪者数がまだないため、日別の予測はありません。天気は以下のとおりです。')}</p>
+        ) : (
         <div className="tile-grid">
           <div className="tile">
             <div className="tile-label">{t('Past 30 days', '過去30日')}</div>
@@ -197,21 +215,22 @@ export default function NodeDashboard({ real, live, market, registry, thresholds
               {f.comparable
                 ? t('52 weeks earlier, same weekdays', '52週前の同じ曜日')
                 : rn.compare_30d
-                  ? t(`Counted on ${f.lastYearDays} of 30 days, so no comparison`, `30日中${f.lastYearDays}日のみ計測のため比較なし`)
+                  ? t(`Counted on ${f.lastYearDays} of 30 days, so no comparison`, `30日中${f.lastYearDays}日のみ計測のため比較なし`, `القياس متوفر في ${f.lastYearDays} من 30 يوماً، لذا لا مقارنة`)
                   : t('Available from the next data refresh', '次回のデータ更新から表示')}
             </div>
           </div>
           <div className="tile">
             <div className="tile-label">{t('Net difference', '差分')}</div>
             <div className="tile-value">{f.comparable && f.past30 !== null && f.lastYear !== null ? `${f.past30 >= f.lastYear ? '+' : ''}${fmtNum(f.past30 - f.lastYear)}` : '—'}</div>
-            <div className="tile-foot">{t(`${unit[0].toUpperCase()}${unit.slice(1)} vs last year`, `前年との差（${unit}）`)}</div>
+            <div className="tile-foot">{t(`${unit[0].toUpperCase()}${unit.slice(1)} vs last year`, `前年との差（${unit}）`, `${unit} مقارنة بالعام الماضي`)}</div>
           </div>
           <div className="tile">
-            <div className="tile-label">{f.next ? t(`Forecast, next ${f.next.days} days`, `今後${f.next.days}日間の予測`) : t('Forecast', '予測')}</div>
+            <div className="tile-label">{f.next ? t(`Forecast, next ${f.next.days} days`, `今後${f.next.days}日間の予測`, `التوقع للأيام ${f.next.days} القادمة`) : t('Forecast', '予測')}</div>
             <div className="tile-value">{f.next ? fmtNum(f.next.total) : '—'}</div>
-            <div className="tile-foot">{f.next ? t(`To ${dayName(f.next.to, lang)}`, `${dayName(f.next.to, lang)}まで`) : t('No visitor forecast for this node', 'このノードの来場者予測はありません')}</div>
+            <div className="tile-foot">{f.next ? t(`To ${dayName(f.next.to, lang)}`, `${dayName(f.next.to, lang)}まで`, `حتى ${dayName(f.next.to, lang)}`) : t('No forecast for this node', 'このノードの予測はありません')}</div>
           </div>
         </div>
+        )}
       </section>
 
       <section className="nd-section">
@@ -237,24 +256,26 @@ export default function NodeDashboard({ real, live, market, registry, thresholds
         </div>
       </section>
 
+      {f.asOf && (
       <section className="nd-section card">
         <div className="nd-head row">
           <div>
-            <h3 className="card-title">{fc ? t(`Daily ${unit}: last ${CHART_DAYS} days and the forecast`, `日別の来場者：過去${CHART_DAYS}日と予測`) : t(`Daily ${unit}: last ${CHART_DAYS} days`, `日別の${f.visitors ? '来場者' : '検知数'}：過去${CHART_DAYS}日`)}</h3>
+            <h3 className="card-title">{fc ? t(`Daily ${unit}: last ${CHART_DAYS} days and the forecast`, `日別の${f.visitors ? '来訪者数' : 'カメラ検知数'}：過去${CHART_DAYS}日と予測`, `${unit} يومياً: آخر ${CHART_DAYS} يوماً والتوقع`) : t(`Daily ${unit}: last ${CHART_DAYS} days`, `日別の${f.visitors ? '来訪者数' : 'カメラ検知数'}：過去${CHART_DAYS}日`, `${unit} يومياً: آخر ${CHART_DAYS} يوماً`)}</h3>
             <p className="card-sub">
               {fc
                 ? t(
                     `Model (${fc.model}): error ${pct(fc.backtest_wape)} vs ${pct(fc.baseline_wape)} for "same weekday last week"; ${pct(fc.range_coverage)} of past test days fell inside the range.`,
                     `モデル（${fc.model}）：誤差 ${pct(fc.backtest_wape)}（「先週の同じ曜日」なら ${pct(fc.baseline_wape)}）。過去の検証日の ${pct(fc.range_coverage)} が予測範囲内。`,
+                    `النموذج (${fc.model}): الخطأ ${pct(fc.backtest_wape)} مقابل ${pct(fc.baseline_wape)} لطريقة "اليوم نفسه من الأسبوع الماضي"؛ ووقع ${pct(fc.range_coverage)} من أيام الاختبار ضمن النطاق.`,
                   )
-                : t('No visitor forecast for this node.', 'このノードの来場者予測はありません。')}
+                : t('No forecast for this node.', 'このノードの予測はありません。')}
             </p>
           </div>
         </div>
         <div className="chart-key">
           <span>
             <i className="k-band" style={{ background: 'rgba(57,135,229,.35)' }}></i>
-            {t('Counted', '実績')}
+            {counted}
           </span>
           {fc && (
             <span>
@@ -265,7 +286,7 @@ export default function NodeDashboard({ real, live, market, registry, thresholds
         </div>
         <div style={{ width: '100%', height: 300 }}>
           <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={chart} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
+            <ComposedChart data={chart} margin={{ top: 10, right: 28, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="ndActual" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor={S1} stopOpacity={0.28} />
@@ -273,22 +294,24 @@ export default function NodeDashboard({ real, live, market, registry, thresholds
                 </linearGradient>
               </defs>
               <CartesianGrid stroke="#1f2a3f" vertical={false} />
-              <XAxis dataKey="date" tick={AXIS} tickFormatter={shortDate} tickLine={false} axisLine={{ stroke: '#34425e' }} minTickGap={24} />
+              <XAxis dataKey="date" tick={AXIS} tickFormatter={(v: unknown) => shortDate(v, lang)} tickLine={false} axisLine={{ stroke: '#34425e' }} minTickGap={24} />
               <YAxis tick={AXIS} tickFormatter={(val: number) => Number(val).toLocaleString('en-US')} tickLine={false} axisLine={false} width={56} />
               <Tooltip
                 contentStyle={TIP}
                 formatter={(val: unknown, nm: unknown) => [Array.isArray(val) ? val.map((v) => Number(v).toLocaleString('en-US')).join(' – ') : Number(val).toLocaleString('en-US'), String(nm)]}
-                labelFormatter={shortDate}
+                labelFormatter={(v: unknown) => shortDate(v, lang)}
               />
-              <Area type="monotone" dataKey="actual" name={t('Counted', '実績')} stroke={S1} strokeWidth={2} fill="url(#ndActual)" isAnimationActive={false} />
+              <Area type="monotone" dataKey="actual" name={counted} stroke={S1} strokeWidth={2} fill="url(#ndActual)" isAnimationActive={false} />
               {fc && <Area type="monotone" dataKey="range" name={t('Range', '予測範囲')} stroke="none" fill={S2} fillOpacity={0.15} isAnimationActive={false} />}
               {fc && <Line type="monotone" dataKey="forecast" name={t('Forecast', '予測')} stroke={S2} strokeWidth={2} strokeDasharray="4 3" dot={false} isAnimationActive={false} />}
             </ComposedChart>
           </ResponsiveContainer>
         </div>
       </section>
+      )}
 
-      <div className="nd-two">
+      <div className={f.asOf ? 'nd-two' : undefined}>
+        {f.asOf && (
         <section className="nd-section card">
           <div className="nd-head row">
             <h3 className="card-title">{t('Coming days', '今後の予測')}</h3>
@@ -307,24 +330,28 @@ export default function NodeDashboard({ real, live, market, registry, thresholds
                 {ahead.length === 0 ? (
                   <tr>
                     <td colSpan={3} className="muted">
-                      {t('No visitor forecast for this node.', 'このノードの来場者予測はありません。')}
+                      {t('No forecast for this node.', 'このノードの予測はありません。')}
                     </td>
                   </tr>
                 ) : (
-                  ahead.map((d) => (
-                    <tr key={d.date}>
-                      <td>{dayName(d.date, lang)}</td>
-                      <td className="num">{fmtNum(d.visitors_est)}</td>
-                      <td className="num">
-                        {fmtNum(d.visitors_lo)}–{fmtNum(d.visitors_hi)}
-                      </td>
-                    </tr>
-                  ))
+                  ahead.map((d) => {
+                    const { v, lo, hi } = forecastOf(d, f.visitors)
+                    return (
+                      <tr key={d.date}>
+                        <td>{dayName(d.date, lang)}</td>
+                        <td className="num">{fmtNum(v)}</td>
+                        <td className="num">
+                          {fmtNum(lo)}–{fmtNum(hi)}
+                        </td>
+                      </tr>
+                    )
+                  })
                 )}
               </tbody>
             </table>
           </div>
         </section>
+        )}
 
         <section className="nd-section card">
           <div className="nd-head row">

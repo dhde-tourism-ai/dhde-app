@@ -1,6 +1,7 @@
 /* Map view: full-screen map, floating panels, bottom timeline; bottom sheet on phones. */
 
 .mapview {
+  --timeline-height: 134px;
   position: relative;
   height: calc(100dvh - var(--appbar-h));
   min-height: 420px;
@@ -40,7 +41,7 @@
 }
 
 .leaflet-bottom {
-  bottom: 96px;
+  bottom: calc(var(--timeline-height) + 20px);
 }
 
 .leaflet-right .leaflet-control {
@@ -380,8 +381,8 @@
   font-variant-numeric: tabular-nums;
   color: var(--text);
   font-weight: 700;
-  padding-left: 6px;
-  border-left: 1px solid var(--line-strong);
+  padding-inline-start: 6px;
+  border-inline-start: 1px solid var(--line-strong);
 }
 
 .nt-count.fc {
@@ -549,7 +550,6 @@
   .status-strip .ss-msg {
     white-space: normal;
     line-height: 1.25;
-    max-height: 2.5em;
   }
 
   .status-strip {
@@ -558,17 +558,19 @@
 }
 
 .status-strip {
+  direction: ltr;
   position: absolute;
   top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  /* Between the layers card (12 + 316px) and the board (12 + 348px), with a little air. */
-  max-width: calc(100% - 744px);
-  min-width: 320px;
+  left: 340px;
+  right: 416px;
+  /* Leave room for the 316px layers card and the 392px live board. */
+  min-width: 0;
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 12px 7px 7px;
+  padding-block: 7px;
+  padding-inline: 7px 12px;
   border-radius: var(--r-pill);
   background: var(--glass);
   border: 1px solid var(--line-strong);
@@ -605,6 +607,7 @@
 }
 
 .ss-msg {
+  flex: 1 1 160px;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -622,11 +625,20 @@
   flex: none;
 }
 
+.ss-message-text {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+}
+
 .map-left,
 .map-right {
   position: absolute;
   top: 12px;
-  bottom: 100px;
+  bottom: calc(var(--timeline-height) + 24px);
   display: flex;
   flex-direction: column;
   pointer-events: none;
@@ -813,7 +825,8 @@
 }
 
 .layer-legend {
-  padding: 2px 10px 10px 48px;
+  padding-block: 2px 10px;
+  padding-inline: 48px 10px;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -896,7 +909,7 @@
   border: 0;
   background: none;
   border-radius: 8px;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   font-size: 12.5px;
 }
@@ -924,7 +937,7 @@
 }
 
 .board-val {
-  text-align: right;
+  text-align: end;
   font-weight: 600;
 }
 
@@ -947,7 +960,7 @@
 }
 
 .al-count {
-  margin-left: auto;
+  margin-inline-start: auto;
   min-width: 20px;
   text-align: center;
   padding: 0 6px;
@@ -972,7 +985,7 @@
   border: 0;
   background: none;
   border-radius: 8px;
-  text-align: left;
+  text-align: start;
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--text);
@@ -1143,7 +1156,7 @@ button.al-item:hover {
   align-items: center;
   gap: 6px;
   color: var(--text);
-  text-align: right;
+  text-align: end;
 }
 
 .wx-block {
@@ -1230,22 +1243,26 @@ button.al-item:hover {
 }
 
 .timeline {
-  display: flex;
+  /* Time always advances left to right; Arabic labels retain their own direction. */
+  direction: ltr;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  grid-template-rows: 28px 96px;
   align-items: center;
-  gap: 14px;
-  padding: 10px 14px 10px 10px;
+  gap: 0 10px;
+  padding: 4px 10px;
   background: var(--glass);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-float);
   backdrop-filter: blur(10px);
-  height: 76px;
+  height: var(--timeline-height);
 }
 
 .play-btn {
   flex: none;
-  width: 46px;
-  height: 46px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   border: 0;
   background: var(--accent);
@@ -1262,10 +1279,11 @@ button.al-item:hover {
 
 .tl-readout {
   flex: none;
-  width: 132px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: max-content max-content max-content;
+  align-items: center;
+  gap: 0 12px;
 }
 
 .tl-time {
@@ -1276,18 +1294,18 @@ button.al-item:hover {
 }
 
 .tl-day {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--text-2);
 }
 
 .tl-hour {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
 }
 
 .tl-mode {
-  align-self: flex-start;
-  font-size: 10.5px;
+  align-self: center;
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1306,14 +1324,15 @@ button.al-item:hover {
 }
 
 .tl-track-wrap {
-  flex: 1;
+  grid-column: 1 / -1;
+  grid-row: 2;
   min-width: 0;
-  padding: 0 4px;
+  padding: 0;
 }
 
 .tl-track {
   position: relative;
-  height: 50px;
+  height: 96px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.025);
   cursor: pointer;
@@ -1325,9 +1344,9 @@ button.al-item:hover {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 14px;
+  bottom: 32px;
   width: 100%;
-  height: 26px;
+  height: 58px;
 }
 
 .tl-spark path {
@@ -1340,7 +1359,7 @@ button.al-item:hover {
 .tl-future {
   position: absolute;
   top: 0;
-  bottom: 14px;
+  bottom: 32px;
   right: 0;
   background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 4px, transparent 4px 8px);
   border-left: 1px dashed var(--line-strong);
@@ -1370,8 +1389,13 @@ button.al-item:hover {
 .tl-day-lab {
   position: absolute;
   bottom: 0;
-  left: 5px;
-  font-size: 10.5px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 14px;
+  font-size: 11px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -1379,14 +1403,14 @@ button.al-item:hover {
 .tl-day-seg.today .tl-day-lab {
   color: var(--text-2);
   font-weight: 600;
-  left: 2px;
+  left: 0;
 }
 
 .tl-hour-tick {
   position: absolute;
   bottom: 0;
   transform: translateX(-50%);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   font-family: var(--font-mono);
   pointer-events: none;
@@ -1395,7 +1419,7 @@ button.al-item:hover {
 .tl-now {
   position: absolute;
   top: -4px;
-  bottom: 12px;
+  bottom: 32px;
   width: 0;
   border-left: 1.5px solid var(--good);
   pointer-events: none;
@@ -1405,7 +1429,7 @@ button.al-item:hover {
   position: absolute;
   top: -2px;
   left: 3px;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--good-text);
   text-transform: uppercase;
@@ -1415,7 +1439,7 @@ button.al-item:hover {
 .tl-thumb {
   position: absolute;
   top: 2px;
-  bottom: 14px;
+  bottom: 32px;
   width: 3px;
   transform: translateX(-1.5px);
   background: var(--accent-strong);
@@ -1473,10 +1497,23 @@ button.al-item:hover {
   font-weight: 700;
 }
 
+.timeline .play-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tl-controls .seg button,
+.tl-nowbtn {
+  min-height: 28px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
 /* medium widths: status strip drops below the panels' tops */
 @media (max-width: 1180px) {
   .status-strip {
-    max-width: calc(100% - 700px);
+    left: 314px;
+    right: 384px;
     min-width: 0;
   }
 
@@ -1518,13 +1555,14 @@ button.al-item:hover {
     transform: none;
     max-width: none;
     min-width: 0;
-    padding: 5px 10px 5px 5px;
+    padding-block: 5px;
+    padding-inline: 5px 10px;
     gap: 8px;
     font-size: 12px;
   }
 
   .status-strip .demo-badge {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   .map-left,
@@ -1553,11 +1591,11 @@ button.al-item:hover {
   }
 
   .timeline {
-    height: auto;
-    flex-wrap: wrap;
-    gap: 8px 10px;
-    padding: 8px 10px;
-    border-radius: var(--r-lg);
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    grid-template-rows: 38px 114px;
+    gap: 2px 8px;
+    padding: 6px;
+    height: 168px;
   }
 
   .sheet-left .timeline,
@@ -1565,53 +1603,19 @@ button.al-item:hover {
     border-radius: 0 0 var(--r-lg) var(--r-lg);
   }
 
-  .play-btn {
-    width: 40px;
-    height: 40px;
-  }
-
-  .tl-readout {
-    width: auto;
-    flex: 1;
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .tl-controls {
-    gap: 4px;
-  }
-
-  .tl-controls .seg {
-    display: none;
-  }
-
-  .tl-controls .demo-badge {
-    display: none;
-  }
-
-  .tl-track-wrap {
-    flex-basis: 100%;
-    order: 3;
-    padding: 0;
-  }
-
-  .tl-track {
-    height: 44px;
-  }
-
-  .lab-long {
-    display: none;
-  }
-
-  .lab-short {
-    display: inline;
-  }
-
-  .tl-hour-tick.h6,
-  .tl-hour-tick.h18 {
-    display: none;
-  }
+  .play-btn { width: 30px; height: 30px; }
+  .tl-readout { grid-template-columns: max-content max-content; gap: 0 6px; }
+  .tl-title { grid-column: 1 / -1; }
+  .tl-day { font-size: 11px; }
+  .tl-hour { font-size: 16px; }
+  .tl-time { gap: 4px; }
+  .tl-mode { font-size: 9px; padding: 1px 4px; }
+  .tl-controls { gap: 2px; }
+  .tl-controls .seg, .tl-controls .src-badge { display: none; }
+  .tl-day-seg .tl-day-lab { display: none; }
+  .tl-day-seg:nth-child(3n) .tl-day-lab { display: flex; }
+  .tl-day-seg.first .tl-day-lab { align-items: flex-start; }
+  .tl-now span, .tl-today-label { display: none; }
 
   .sheet-tabs {
     display: flex;
@@ -1729,7 +1733,7 @@ button.al-item:hover {
   display: inline-block;
   width: 6px;
   height: 6px;
-  margin-right: 5px;
+  margin-inline-end: 5px;
   border-radius: 50%;
   background: currentColor;
   vertical-align: 1px;
@@ -1746,4 +1750,184 @@ button.al-item:hover {
   .tl-mode.live::before {
     animation: none;
   }
+}
+
+/* ---------------- Arabic (right-to-left) ---------------- */
+/* Leaflet keeps its own left-to-right layout (tiles, controls, attribution); the cards and
+   tooltips drawn on it read right-to-left like the panels. */
+html[dir='rtl'] .leaflet-container {
+  direction: ltr;
+}
+
+html[dir='rtl'] .leaflet-tooltip,
+html[dir='rtl'] .leaflet-popup,
+html[dir='rtl'] .map-divicon > * {
+  direction: rtl;
+}
+
+html[lang='ar'] .leaflet-container,
+html[lang='ar'] .fp-title {
+  font-family: var(--font-ar);
+}
+
+/* Letter spacing breaks the joins between Arabic letters. */
+html[lang='ar'] .mapview * {
+  letter-spacing: 0;
+}
+
+/* Bars and scales fill from the right, so they match their right-to-left labels. */
+html[dir='rtl'] .lg-grad-bar,
+html[dir='rtl'] .meter,
+html[dir='rtl'] .div-bar,
+html[dir='rtl'] .tt-bar-track {
+  transform: scaleX(-1);
+}
+
+html[dir='rtl'] .stars {
+  background: linear-gradient(270deg, #ffc94a var(--pct), #3a4560 var(--pct));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* "Show on map ›" and "Open node dashboard ›" point the reading way. */
+html[dir='rtl'] .nc-focus svg,
+html[dir='rtl'] .drawer-open svg {
+  transform: scaleX(-1);
+}
+
+/* The timeline runs left to right (past to future), like the charts. */
+html[dir='rtl'] .tl-track {
+  direction: ltr;
+}
+
+/* Arabic day names are longer: the readout grows and the track gives way. */
+html[lang='ar'] .tl-readout {
+  width: auto;
+  min-width: 0;
+}
+
+html[dir='rtl'] .ss-tag,
+html[dir='rtl'] .ss-time,
+html[dir='rtl'] .ss-msg,
+html[dir='rtl'] .timeline .tl-title,
+html[dir='rtl'] .timeline .tl-day,
+html[dir='rtl'] .timeline .tl-mode,
+html[dir='rtl'] .timeline .src-badge,
+html[dir='rtl'] .timeline .tl-nowbtn {
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.ss-time { min-width: 0; flex-shrink: 1; }
+.timeline .tl-title { justify-self: start; }
+
+/* Chart-first timeline: controls above, one continuous daily scale below. */
+.tl-title { font-size: 13px; line-height: 18px; }
+.tl-zone { font-size: 10px; color: var(--muted); }
+.tl-today-label {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--accent-strong);
+}
+.tl-day-seg.today { background: var(--accent-soft); }
+.tl-now { top: 0; }
+.tl-now span { top: 2px; font-size: 9px; }
+
+@media (max-width: 960px) {
+  .tl-title { font-size: 12px; line-height: 14px; }
+}
+
+.tl-mode { justify-self: start; }
+@media (min-width: 721px) and (max-width: 1180px) {
+  .tl-controls .src-badge { display: none; }
+}
+
+/* Keep the glyph centered regardless of browser button padding. */
+.timeline .play-btn { padding: 0; line-height: 0; }
+.timeline .play-btn svg { display: block; width: 18px; height: 18px; }
+.timeline .play-btn.is-paused svg { transform: translateX(1px); }
+.map-credits {
+  position: absolute;
+  right: 416px;
+  bottom: calc(var(--timeline-height) + 24px);
+  max-width: min(320px, calc(100% - 24px));
+  padding: 3px 6px;
+  background: var(--glass);
+  color: var(--text-2);
+  border-radius: 6px;
+  font-size: 10px;
+  pointer-events: auto;
+}
+.map-credits summary { cursor: pointer; }
+.map-credits div { padding-top: 4px; }
+@media (max-width: 720px) {
+  .mapview { --timeline-height: 124px; }
+  .map-ui { padding-bottom: 32px; }
+  .map-bottom { padding-bottom: 4px; }
+  .map-bottom .sheet-tabs {
+    position: absolute;
+    top: 8px;
+    left: 6px;
+    right: 6px;
+    margin: 0;
+    pointer-events: auto;
+  }
+  .map-ui .status-strip {
+    top: auto;
+    bottom: 4px;
+    left: 6px;
+    right: 6px;
+    height: 24px;
+    padding: 2px 6px;
+    gap: 6px;
+    flex-wrap: nowrap;
+    font-size: 10px;
+    box-shadow: none;
+  }
+  .status-strip .ss-tag { font-size: 9px; padding: 1px 6px; }
+  .status-strip .src-badge { margin-inline-start: auto; }
+  .timeline { height: var(--timeline-height); grid-template-rows: 38px 72px; }
+  .tl-track { height: 72px; }
+  .tl-spark { height: 36px; }
+  .map-left, .map-right { max-height: min(50dvh, calc(100% - 234px)); }
+  .map-credits { bottom: calc(var(--timeline-height) + 42px); right: 6px; }
+}
+
+@media (max-width: 720px) {
+  .mobile-site-card { max-width: 140px; padding: 4px 6px; font-size: 10px; }
+  .mobile-site-card .sc-head { flex-wrap: wrap; gap: 2px 4px; line-height: 1.25; }
+  .mobile-site-card .nt-name { white-space: normal; }
+  .mobile-site-card .nt-count { font-size: 10px; padding-inline-start: 4px; }
+  .mobile-site-card .nt-est { font-size: 8px; padding: 0 2px; }
+  .mobile-site-card .sc-row { font-size: 10px; gap: 3px; flex-wrap: wrap; }
+  .mobile-site-card .sc-weather .ov-sub, .mobile-site-card .sc-reviews .ov-sub,
+  .mobile-site-card .sc-reviews .ov-delta, .mobile-site-card .sc-survey .ov-sub { display: none; }
+  .mobile-site-card .sc-reviews .stars { display: none; }
+}
+@media (max-width: 720px) {
+  .mobile-site-card { width: 128px; }
+  .mobile-site-card .nt-name { flex: 1 1 auto; }
+  .mobile-site-card .nt-count { border: 0; padding: 0; }
+}
+.mobile-card-connectors { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 619; pointer-events: none; }
+.mobile-card-connectors line { stroke: #aeb9cd; stroke-width: 1; stroke-dasharray: 3 3; opacity: .65; }
+.leaflet-dragging .mobile-card-connectors { visibility: hidden; }
+@media (max-width: 720px) {
+  .mobile-site-card .sc-mobile-details { display: flex; flex-wrap: wrap; gap: 2px 6px; border-top: 1px solid var(--line); padding-top: 2px; }
+  .mobile-site-card .sc-row { border: 0; padding: 0; font-size: 9px; gap: 2px; }
+  .mobile-site-card .sc-row .sc-ic svg { width: 13px; height: 13px; }
+  .mobile-site-card .sc-social .sc-dot { display: none; }
+  .mobile-site-card.dc-mini .sc-mobile-details { display: none; }
+}
+@media (max-width: 720px) {
+  .mobile-site-card.dc-dot .sc-mobile-details { display: none; }
+}
+
+/* Phones: the strip shrinks to its content and shares the bottom row with the language switch. */
+@media (max-width: 720px) {
+  .map-ui .status-strip { right: auto; max-width: calc(100% - 170px); }
+  .map-ui .status-strip .ss-time { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 }

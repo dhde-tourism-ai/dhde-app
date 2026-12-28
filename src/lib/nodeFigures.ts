@@ -1,5 +1,5 @@
 /** The Nodes view's per-node figures from real_data.json. */
-import type { RealNode } from '../types/real'
+import type { RealForecast, RealForecastDay, RealNode } from '../types/real'
 
 /** Today's date in Japan (the data's calendar). */
 export function jstToday(): string {
@@ -21,9 +21,15 @@ export interface NodeFigures {
   /** Both 30-day windows have a count every day, so the change is like-for-like. */
   comparable: boolean
   lastYearDays: number
+  /** The published 7-day forecast, in the same unit as the counts. */
+  forecast: RealForecast | undefined
   next: { total: number; days: number; to: string } | null
   asOf: string | null
 }
+
+/** One forecast day in the node's own unit: visitors, or the raw signal where there is no calibration (Fukui Station). */
+export const forecastOf = (d: RealForecastDay, visitors: boolean) =>
+  visitors ? { v: d.visitors_est, lo: d.visitors_lo, hi: d.visitors_hi } : { v: d.signal, lo: d.signal_lo, hi: d.signal_hi }
 
 export function nodeFigures(rn: RealNode, today: string): NodeFigures {
   const visitors = Boolean(rn.calibration.factor)
@@ -37,7 +43,8 @@ export function nodeFigures(rn: RealNode, today: string): NodeFigures {
     const rows = rn.daily.filter((d) => d.date > addDays(asOf, -30) && d.date <= asOf).map(pick)
     past30 = rows.some((v) => v !== null) ? rows.reduce<number>((a, v) => a + (v ?? 0), 0) : null
   }
-  const ahead = (rn.forecast?.days ?? []).filter((d) => d.date >= today).slice(0, 7)
+  const forecast = rn.forecast ?? rn.signal_forecast
+  const ahead = (forecast?.days ?? []).filter((d) => d.date >= today).slice(0, 7)
   const comparable = Boolean(cmp && cmp.this_year.days === cmp.days && cmp.last_year.days === cmp.days)
   return {
     visitors,
@@ -46,7 +53,8 @@ export function nodeFigures(rn: RealNode, today: string): NodeFigures {
     lastYear: cmp && comparable ? pick(cmp.last_year) : null,
     comparable,
     lastYearDays: cmp?.last_year.days ?? 0,
-    next: visitors && ahead.length ? { total: ahead.reduce((a, d) => a + (d.visitors_est ?? 0), 0), days: ahead.length, to: ahead[ahead.length - 1].date } : null,
+    forecast,
+    next: ahead.length ? { total: ahead.reduce((a, d) => a + (forecastOf(d, visitors).v ?? 0), 0), days: ahead.length, to: ahead[ahead.length - 1].date } : null,
     asOf,
   }
 }

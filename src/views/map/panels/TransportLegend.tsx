@@ -1,3 +1,4 @@
+import { SITE_ID } from '../../../lib/siteMode'
 import type { TransportTrendsFile } from '../../../types/transport'
 import { useJsonResource } from '../../../hooks/useJsonResource'
 import { useLang } from '../../../lib/i18n'
@@ -16,7 +17,7 @@ const TREND_COLOUR: Record<string, string> = { ...MODE_COLOUR, bike: '#c39bff' }
 /** Legend for the Transport layer, plus Google Trends interest in transport terms (Illustrative). */
 export function TransportLegend() {
   const { t } = useLang()
-  const trends = useJsonResource<TransportTrendsFile>('transport_trends.json').data
+  const trends = useJsonResource<TransportTrendsFile>(SITE_ID ? null : 'transport_trends.json').data
   return (
     <>
       <div className="lg-row">
@@ -45,7 +46,7 @@ export function TransportLegend() {
         <>
           <div className="lg-row" style={{ marginTop: 6 }}>
             <strong>{t('Search interest, last 12 months', '検索関心（直近12か月）')}</strong>
-            <span className="tt-demo" style={{ padding: '0 6px', marginLeft: 6 }}>{t('Illustrative', '参考')}</span>
+            <span className="tt-demo" style={{ padding: '0 6px', marginInlineStart: 6 }}>{t('Illustrative', '参考')}</span>
           </div>
           <div className="trend-rows">
             {trends.terms.map((x) => (

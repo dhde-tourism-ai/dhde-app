@@ -35,6 +35,12 @@ export const MEASURE_LABEL: Record<VisitorMeasure, string> = {
   proxy: 'Footfall proxy (estimated)',
   reservations: 'Reservations (entry bookings)',
 }
+export const MEASURE_LABEL_JA: Record<VisitorMeasure, string> = {
+  people: '人数（カメラ）',
+  vehicles: '車両（ゲート検知）',
+  proxy: '来訪の代理指標（推計）',
+  reservations: '予約（入館予約）',
+}
 
 /** Proxy and reservation counts are estimates, drawn differently from measured counts. */
 export function isEstimatedMeasure(m: VisitorMeasure | undefined): boolean {

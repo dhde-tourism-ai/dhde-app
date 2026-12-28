@@ -17,8 +17,8 @@
   padding: 12px 14px;
   /* A site's detail with several layers on can be taller than the map between the top
      strip and the timeline: it stops there and fades out (clicking the site opens the
-     drawer with all of it); short cards don't fade. 230px = app bar, strip and timeline with their gaps. */
-  max-height: calc(100vh - 230px);
+     drawer with all of it); short cards don't fade. The available height follows the map timeline size. */
+  max-height: calc(100vh - var(--timeline-height) - 154px);
   overflow: hidden;
 }
 
@@ -93,7 +93,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: 7px;
-  text-align: right;
+  text-align: end;
   color: var(--text);
 }
 
@@ -114,7 +114,7 @@
 
 .tt-kv b {
   color: var(--text);
-  text-align: right;
+  text-align: end;
 }
 
 .tt-sec {
@@ -162,7 +162,7 @@
 }
 
 .tt-bar-val {
-  text-align: right;
+  text-align: end;
 }
 
 .tt-stack {
@@ -488,7 +488,7 @@
   padding: 8px 8px 8px 10px;
   border-radius: 8px;
   background: var(--surface-2);
-  border-left: 3px solid;
+  border-inline-start: 3px solid;
 }
 
 .feed-item img {
@@ -622,7 +622,7 @@
   flex-direction: column;
   gap: 5px;
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: 10px 12px;
   border-radius: var(--r-md);
   background: var(--surface);
@@ -638,7 +638,7 @@
 }
 
 .nudge-card.today {
-  border-left: 3px solid var(--accent);
+  border-inline-start: 3px solid var(--accent);
 }
 
 .nudge-card.on {
@@ -669,7 +669,7 @@
 }
 
 .nc-time {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--muted);
 }
 
@@ -834,7 +834,7 @@
 .tl-clock {
   position: absolute;
   top: 0;
-  bottom: 12px;
+  bottom: 32px;
   width: 0;
   border-left: 1.5px dashed var(--accent);
   pointer-events: none;
@@ -842,7 +842,7 @@
 
 .tt-src {
   display: inline-flex;
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }
 
 .tt-real {
@@ -904,8 +904,7 @@
 }
 
 @media (max-width: 720px) {
-  .tl-controls .src-badge,
-  .tl-day-seg.past .tl-day-lab {
+  .tl-controls .src-badge {
     display: none;
   }
 }
@@ -1053,7 +1052,7 @@
 }
 
 .sched-clock {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 10.5px;
   font-weight: 700;
   color: var(--accent-strong);
@@ -1096,3 +1095,9 @@
   font-size: 12px;
   color: var(--muted);
 }
+
+/* Keep provenance explanations available without repeating paragraphs in the layer list. */
+.data-label-guide { margin-bottom: 12px; font-size: 12px; color: var(--text-2); }
+.data-label-guide summary, .lg-src summary { cursor: pointer; }
+.lg-src .lg-note { display: block; margin-top: 6px; }
+.data-label-guide ul { padding-inline-start: 18px; margin: 6px 0; }

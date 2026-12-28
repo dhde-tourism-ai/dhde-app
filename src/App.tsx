@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react'
+import { SITE_ID } from './lib/siteMode'
+import { lazy, Suspense, useEffect } from 'react'
 import { useProductData } from './hooks/useProductData'
 import { useHashRoute } from './hooks/useHashRoute'
 import { useDataFallback } from './hooks/useDataFallback'
@@ -9,19 +10,23 @@ import type { IconName } from './lib/icons'
 import { fmtDate } from './lib/format'
 import { Loading, LoadError } from './components/StateMsg'
 
+/** The published DHDE method paper (open access). */
+const PAPER_URL = 'https://doi.org/10.1016/j.measurement.2026.122500'
+
 // Every view is its own chunk (Leaflet for the map, recharts for Nodes and Strategy).
 const MapView = lazy(() => import('./views/map/MapView'))
-const StrategyView = lazy(() => import('./views/strategy/StrategyView'))
-const NodesView = lazy(() => import('./views/nodes/NodesView'))
-const SummaryView = lazy(() => import('./views/summary/SummaryView'))
-const TransportView = lazy(() => import('./views/transport/TransportView'))
+const StrategyView = import.meta.env.VITE_SITE ? () => null : lazy(() => import('./views/strategy/StrategyView'))
+const NodesView = import.meta.env.VITE_SITE ? () => null : lazy(() => import('./views/nodes/NodesView'))
+const SummaryView = import.meta.env.VITE_SITE ? () => null : lazy(() => import('./views/summary/SummaryView'))
+const TransportView = import.meta.env.VITE_SITE ? () => null : lazy(() => import('./views/transport/TransportView'))
+const SiteView = lazy(() => import('./views/site/SiteView'))
 
 const TABS: { id: ViewId; en: string; ja: string; icon: IconName }[] = [
-  { id: 'summary', en: 'Summary', ja: '概要', icon: 'home' },
   { id: 'map', en: 'Map', ja: '地図', icon: 'map' },
   { id: 'nodes', en: 'Nodes', ja: 'ノード', icon: 'nodes' },
   { id: 'transport', en: 'Transport', ja: '交通', icon: 'bus' },
   { id: 'strategy', en: 'Strategy', ja: '戦略', icon: 'strategy' },
+  { id: 'summary', en: 'Summary', ja: '概要', icon: 'home' },
 ]
 
 function BrandMark() {
@@ -44,52 +49,97 @@ export default function App() {
   const { lang, setLang, t } = useLang()
   const fallback = useDataFallback()
 
-  const shared = merged?.real?.shared_date ?? null
+  // #/site/<node>: one partner site, without the tabs; the chip shows that site's own data date.
+  const site = route.view === 'site' ? (route.node ?? '') : null
+  const siteNode = (SITE_ID || site !== null) ? registry.data?.nodes.find((n) => n.id === (SITE_ID || site)) : undefined
+  const shared = (SITE_ID ? merged?.real?.nodes[SITE_ID]?.as_of.visitors : site !== null ? merged?.real?.nodes[site]?.as_of.visitors : merged?.real?.shared_date) ?? null
   const generated = shared ?? live.data?.generated_at
-  const isDemo = !shared && live.data?.demo
+  const isDemo = !SITE_ID && !shared && live.data?.demo
+
+  // Phones show the language switch in the bottom-right corner (mobile-lang) so the tabs have room for labels.
+  const renderLangToggle = (extra: string) => (
+    <div className={`lang-toggle ${extra}`} role="group" aria-label={t('Language', '言語')}>
+      <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}>
+        EN
+      </button>
+      <button aria-pressed={lang === 'ja'} onClick={() => setLang('ja')} lang="ja">
+        日本語
+      </button>
+      <button aria-pressed={lang === 'ar'} onClick={() => setLang('ar')} lang="ar">
+        العربية
+      </button>
+    </div>
+  )
+  const langToggle = renderLangToggle('appbar-lang')
+  // The browser tab's title in Arabic; English and Japanese keep index.html's.
+  const title = `DHDE · ${lang === 'ar' ? t('Fukui Tourism Intelligence') : 'Fukui Tourism Intelligence'}`
+  useEffect(() => {
+    document.title = title
+  }, [title])
 
   return (
     <div className={`app view-${route.view}`}>
       <header className="appbar">
-        <a className="brand" href="#/summary" aria-label="DHDE · Fukui Tourism Intelligence">
-          <BrandMark />
-          <span className="brand-name">
-            DHDE<span className="dot">·</span>
-            <span className="brand-sub">{t('Fukui Tourism Intelligence', '福井観光インテリジェンス')}</span>
-          </span>
-        </a>
+        {SITE_ID || site !== null ? (
+          <a className="brand" href={SITE_ID ? '#/map' : `#/site/${site}`}>
+            <BrandMark />
+            <span className="brand-name">
+              {siteNode ? t(siteNode.name, siteNode.name_ja) : 'DHDE'}
+              <span className="brand-site">{t('Visitor forecast', '来場予測')}</span>
+            </span>
+          </a>
+        ) : (
+          <a className="brand" href="#/map" aria-label="DHDE · Fukui Tourism Intelligence">
+            <BrandMark />
+            <span className="brand-name">
+              DHDE<span className="dot">·</span>
+              <span className="brand-sub">{t('Fukui Tourism Intelligence', '福井観光インテリジェンス')}</span>
+            </span>
+          </a>
+        )}
 
-        <nav className="tabs" aria-label={t('Views', 'ビュー')}>
-          {TABS.map((tab) => (
-            <a key={tab.id} href={`#/${tab.id}`} className="tab" aria-current={route.view === tab.id ? 'page' : undefined}>
-              <Icon name={tab.icon} />
-              <span className="tab-label">{t(tab.en, tab.ja)}</span>
-            </a>
-          ))}
-        </nav>
+        {(!SITE_ID && site === null) && (
+          <nav className="tabs" aria-label={t('Views', 'ビュー')}>
+            {TABS.map((tab) => (
+              <a key={tab.id} href={`#/${tab.id}`} className="tab" aria-current={route.view === tab.id ? 'page' : undefined}>
+                <Icon name={tab.icon} />
+                <span className="tab-label">{t(tab.en, tab.ja)}</span>
+              </a>
+            ))}
+          </nav>
+        )}
 
         <div className="appbar-right">
+          <a
+            className="paper-chip"
+            href={PAPER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t('Khanzada & Takemoto (2026), Measurement 287, 122500 (Elsevier, open access)', 'Khanzada・竹本 (2026)、Measurement 287, 122500（Elsevier、オープンアクセス）')}
+          >
+            <span className="paper-text">{t('Paper', '論文', 'البحث')}</span>
+          </a>
           {generated && (
-            <span className={`fresh-chip ${isDemo ? 'stale' : ''}`} title={isDemo ? t('Live layers run on demo data', 'ライブレイヤーはデモデータです') : t('Real data up to this date (shared date across nodes); some layers still use demo data', 'この日までの実データ（全ノード共通日）。一部レイヤーはデモ')}>
+            <span className={`fresh-chip ${isDemo ? 'stale' : ''}`} title={
+                isDemo
+                  ? t('Live layers run on demo data', 'ライブレイヤーはデモデータです')
+                  : SITE_ID || site !== null
+                    ? t('Visitor counts up to this date', 'この日までの来場者実績')
+                    : t('Real data up to this date (shared date across nodes); some layers still use demo data', 'この日までの実データ（全ノード共通日）。一部レイヤーはデモ')
+              }>
               <span className="fresh-dot" aria-hidden="true"></span>
               <span className="fresh-text-long">{shared ? t('Real data to', '実データ') : t('Data', 'データ')}</span> {fmtDate(generated, lang)}
             </span>
           )}
-          <div className="lang-toggle" role="group" aria-label={t('Language', '言語')}>
-            <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}>
-              EN
-            </button>
-            <button aria-pressed={lang === 'ja'} onClick={() => setLang('ja')} lang="ja">
-              日本語
-            </button>
-          </div>
+          {langToggle}
         </div>
       </header>
+      {renderLangToggle('mobile-lang')}
 
       {fallback && (
         <div className="saved-data-note" role="status">
           {fallback.date
-            ? t(`Showing saved data from ${fmtDate(fallback.date, lang)}`, `${fmtDate(fallback.date, lang)}時点の保存データを表示中`)
+            ? t(`Showing saved data from ${fmtDate(fallback.date, lang)}`, `${fmtDate(fallback.date, lang)}時点の保存データを表示中`, `عرض البيانات المحفوظة بتاريخ ${fmtDate(fallback.date, lang)}`)
             : t('Showing saved data', '保存データを表示中')}
         </div>
       )}
@@ -114,20 +164,27 @@ export default function App() {
               market={merged?.market ?? market.data}
               selectedId={route.node}
               onSelect={(id) => navigate({ view: 'map', node: id })}
-              onOpenNode={(id) => navigate({ view: 'nodes', node: id })}
+              onOpenNode={(id) => navigate({ view: SITE_ID ? 'site' : 'nodes', node: id })}
             />
           </Suspense>
         )}
 
         {route.view === 'nodes' && (
           <Suspense fallback={<Loading what={t('Loading node dashboards…', 'ノードを読み込み中…')} />}>
-            <NodesView data={data} selected={route.node} onSelect={(id) => navigate({ view: 'nodes', node: id })} />
+            <NodesView data={data} selected={route.node} onSelect={(id) => navigate({ view: SITE_ID ? 'site' : 'nodes', node: id })} />
           </Suspense>
         )}
 
         {route.view === 'transport' && (
           <Suspense fallback={<Loading what={t('Loading transport…', '交通データを読み込み中…')} />}>
             <TransportView registry={registry.data} onOpenMap={(id) => (window.location.href = `?layers=transport#/map/${id}`)} />
+          </Suspense>
+        )}
+
+        {site !== null && (live.isLoading || realLoading) && <Loading what={t('Loading…', '読み込み中…')} />}
+        {site !== null && !live.isLoading && !realLoading && (
+          <Suspense fallback={<Loading what={t('Loading…', '読み込み中…')} />}>
+            <SiteView key={site} data={data} id={site} />
           </Suspense>
         )}
 
@@ -146,6 +203,8 @@ export default function App() {
       {route.view !== 'map' && (
         <footer className="site-foot">
           DHDE · {t('Fukui Tourism Intelligence', '福井観光インテリジェンス')} · {t('Distributed Human Data Engine, Sakura Science Program. Node forecasts from the FTAS pipeline.', '分散型ヒューマンデータエンジン（さくらサイエンスプログラム）。ノード予測はFTASパイプラインより。')}
+          {' · '}
+          <a href={PAPER_URL} target="_blank" rel="noopener noreferrer">{t('Method paper: Measurement (Elsevier), 2026', '手法論文：Measurement（Elsevier）、2026年')}</a>
         </footer>
       )}
     </div>
