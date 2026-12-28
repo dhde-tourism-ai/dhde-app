@@ -44,7 +44,7 @@ function BrandMark() {
 
 export default function App() {
   const data = useProductData()
-  const { dashboard, registry, economics, strategy, live, routes, market, merged, realLoading } = data
+  const { registry, economics, strategy, live, routes, market, merged, realLoading } = data
   const [route, navigate] = useHashRoute()
   const { lang, setLang, t } = useLang()
   const fallback = useDataFallback()
@@ -53,7 +53,7 @@ export default function App() {
   const site = route.view === 'site' ? (route.node ?? '') : null
   const siteNode = (SITE_ID || site !== null) ? registry.data?.nodes.find((n) => n.id === (SITE_ID || site)) : undefined
   const shared = (SITE_ID ? merged?.real?.nodes[SITE_ID]?.as_of.visitors : site !== null ? merged?.real?.nodes[site]?.as_of.visitors : merged?.real?.shared_date) ?? null
-  const generated = shared ?? live.data?.generated_at ?? dashboard.data?.generated_at
+  const generated = shared ?? live.data?.generated_at
   const isDemo = !SITE_ID && !shared && live.data?.demo
 
   // Phones show the language switch in the bottom-right corner (mobile-lang) so the tabs have room for labels.
@@ -156,7 +156,6 @@ export default function App() {
           <Suspense fallback={<Loading what={t('Loading map…', '地図を読み込み中…')} />}>
             <MapView
               registry={registry.data}
-              dashboard={dashboard.data}
               economics={economics.data}
               economicsError={economics.error}
               live={merged?.live ?? live.data}

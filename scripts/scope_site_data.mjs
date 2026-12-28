@@ -38,9 +38,6 @@ export async function scopeSite(site) {
   market.social = { [site]: { posts_24h: 0, images_24h: 0, comments_24h: 0, avg_sentiment: 0, feed: [] } }
   market.reviews = { [site]: { rating: 0, count: 0, rating_30d_ago: 0, new_30d: 0, distribution_pct: [], snippets: [], source: '' } }
   await save('market_voice_demo', market)
-  // Dashboard values are a legacy snapshot. The map takes its site data from real_data.
-  const dashboard = await read('dashboard_data')
-  await save('dashboard_data', { generated_at: dashboard.generated_at, nodes: {}, aggregate: {} })
   await save('routes', { routes: [] })
   const transport = await read('transport')
   transport.nodes = only(transport.nodes)

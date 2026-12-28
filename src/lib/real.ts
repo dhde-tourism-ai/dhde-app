@@ -32,7 +32,7 @@
  */
 import type { LiveData, LiveSeries, RealNodeMeta, RealSentiment, SourceInfo, WeatherCondition, DataSources } from '../types/live'
 import type { HotelArea, MarketVoiceData } from '../types/market'
-import type { RealData, RealDaily, RealForecast, RealForecastDay, RealForward, RealNode } from '../types/real'
+import type { RealCompare, RealCompareWindow, RealData, RealDaily, RealForecast, RealForecastDay, RealForward, RealNode } from '../types/real'
 import { isHoliday } from './holidays'
 import { conditionOf, popOf, rowForSlot, usable, type HourlyWeather } from './weatherHourly'
 import { toAlerts, type WarningsRead } from './jmaWarnings'
@@ -183,7 +183,7 @@ function parseHourlyShare(h: unknown): Record<string, number[]> | undefined {
   return Object.keys(out).length ? out : undefined
 }
 
-function parseForecast(f: unknown): RealForecast | undefined {
+function parseForecast(f: unknown, field: 'visitors_est' | 'signal' = 'visitors_est'): RealForecast | undefined {
   if (!isObj(f) || !Array.isArray(f.days)) return undefined
   const days: RealForecastDay[] = f.days
     .filter((r): r is Record<string, unknown> => isObj(r) && typeof r.date === 'string' && DATE_RE.test(r.date))
@@ -197,7 +197,7 @@ function parseForecast(f: unknown): RealForecast | undefined {
       visitors_hi: num(r.visitors_hi),
       week_ahead_missing: r.week_ahead_missing === true,
     }))
-    .filter((r) => r.visitors_est !== null && r.visitors_est >= 0)
+    .filter((r) => (r[field] ?? -1) >= 0)
   if (days.length === 0) return undefined
   return {
     model: str(f.model) ?? 'model',
@@ -207,6 +207,20 @@ function parseForecast(f: unknown): RealForecast | undefined {
     range_coverage: num(f.range_coverage),
     days: days.sort((a, b) => a.date.localeCompare(b.date)),
   }
+}
+
+function parseCompareWindow(w: unknown): RealCompareWindow | null {
+  if (!isObj(w) || typeof w.from !== 'string' || typeof w.to !== 'string' || !DATE_RE.test(w.from) || !DATE_RE.test(w.to)) return null
+  return { from: w.from, to: w.to, days: num(w.days) ?? 0, signal: num(w.signal), visitors_est: num(w.visitors_est) }
+}
+
+/** The 30-day year-on-year block, or null when it's missing or either window is malformed. */
+function parseCompare(v: unknown): RealCompare | null {
+  if (!isObj(v)) return null
+  const thisYear = parseCompareWindow(v.this_year)
+  const lastYear = parseCompareWindow(v.last_year)
+  const days = num(v.days)
+  return thisYear && lastYear && days ? { days, this_year: thisYear, last_year: lastYear } : null
 }
 
 /** Validate and normalise real_data.json. Returns null when nothing usable is left. */
@@ -260,6 +274,8 @@ export function parseReal(raw: unknown): RealData | null {
       rakuten: parseRakuten(n.rakuten),
       survey: parseSurvey(n.survey),
       forecast: parseForecast(n.forecast),
+      signal_forecast: parseForecast(n.forecast) ? undefined : parseForecast(n.forecast, 'signal'),
+      compare_30d: parseCompare(n.compare_30d),
       hourly_share: parseHourlyShare(n.hourly_share),
       // Divides crowding capacity, so only a positive fraction is kept.
       peak_share: (num(n.peak_share) ?? 0) > 0 ? (n.peak_share as number) : undefined,

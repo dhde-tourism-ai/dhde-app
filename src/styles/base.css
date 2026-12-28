@@ -177,6 +177,10 @@ table th {
   transition: background 0.15s var(--ease), color 0.15s var(--ease);
 }
 
+.tab-label {
+  white-space: nowrap;
+}
+
 .tab svg {
   width: 15px;
   height: 15px;
